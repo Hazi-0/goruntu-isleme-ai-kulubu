@@ -27,3 +27,8 @@ python dersler/01_goruntu_temelleri/goruntu_temelleri.py
 |---|---|
 | HWC → CHW + ImageNet standardizasyonu → geri dönüş, maksimum piksel farkı | **0** |
 | Standardize edilmiş değer aralığı | -2,12 … 2,64 |
+
+## Akılda kalsın
+- OpenCV/PIL **HWC**, PyTorch **CHW** ister.
+- Üç ön işleme aşaması: `uint8 [0,255]` → `float [0,1]` → standardize (`(x - ortalama) / sapma`).
+- En sık hatalar hata mesajı vermez: yanlış kanal sırası, unutulan normalizasyon, yanlış dtype.
