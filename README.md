@@ -41,8 +41,6 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 |---|---|---|
 | [Gimbal takip simülasyonu](projeler/gimbal_takip_simulasyonu/) | [ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal) sisteminin donanımsız ikizi: tespit → CRC-8'li UART paketi → pan/tilt PID | Takip hatası P: 36 px → **PID: 12 px**; CRC bozuk paketlerin **8/8**'ini yakaladı |
 
-Takım için proje önerileri ve sunum: [`sunum/`](sunum/)
-
 ## Kurulum ve çalıştırma
 
 > **Windows + Anaconda için adım adım rehber: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)** (beklenen çıktılar ve sık hatalar dahil)
@@ -78,7 +76,6 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 │   └── 06_nesne_tespiti_yolo/       veri_uret.py · egit.py · tahmin_et.py
 ├── projeler/
 │   └── gimbal_takip_simulasyonu/
-├── sunum/                           sunum bağlantısı, PDF anlatım, proje önerileri
 ├── data/                            (git dışı) veri setleri
 └── requirements.txt
 ```

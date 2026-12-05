@@ -56,7 +56,7 @@ CPU'da görüntü başına medyan çıkarım süresi: **18 ms (~55 FPS)**.
 - **Metrikler:** *Precision* = bulduklarının ne kadarı doğru; *Recall* = gerçek nesnelerin ne kadarını buldu; *mAP@0.5* = kutu en az %50 örtüşürse doğru sayılınca ortalama başarı; *mAP@0.5:0.95* daha sıkı kutu ister.
 - **Araç sınıfı en zayıf** (recall 0,877): küçük ve üst üste binen araçlarda kaçırmalar var. İkinci satırın ilk görselinde astronot yamasını 0,46 güvenle "hedef" sanması da tipik bir yanlış pozitif; güven eşiğini yükseltmek bunu eler.
 - **Sıfırdan eğitim mümkün ama yavaş:** ilk epoch'ta mAP 0'dı, 7. epoch'ta 0,7'ye, 40. epoch'ta 0,96'ya çıktı. COCO ağırlıklarıyla (`--hazir`) aynı seviyeye çok daha hızlı ulaşılır (bkz. [05 · Transfer Learning](../05_transfer_learning/)).
-- **Sentetik veri bir başlangıçtır:** gerçek kamerada ışık, bulanıklık ve arka plan çok daha zordur. Gerçek proje için kendi görüntülerimizi toplayıp etiketlememiz gerekecek (sunumdaki Öneri 1 ve 2).
+- **Sentetik veri bir başlangıçtır:** gerçek kamerada ışık, bulanıklık ve arka plan çok daha zordur. Gerçek proje için kendi görüntülerimizi toplayıp etiketlememiz gerekecek.
 
 ## Gimbal projesine bağlantı
 [Gimbal takip simülasyonundaki](../../projeler/gimbal_takip_simulasyonu/) `detect()` fonksiyonu şu an renk tabanlı. Bu modelin çıktısındaki kutunun merkezi `(x, y)`, güveni de `güven` alanı olarak aynı CRC'li pakete konabilir. ESP32-CAM için YOLO yerine daha hafif **FOMO** kullanılacak; YOLO ise dizüstü veya Jetson tarafında referans model olur.

@@ -62,4 +62,4 @@ m.fc = torch.nn.Linear(m.fc.in_features, SINIF_SAYISI)      # yeni kafa
 # gövde için lr=1e-4, m.fc için lr=1e-3 ile eğit (ince ayar)
 ```
 
-Bu, [sunumdaki Öneri 3'ün](../../sunum/) (elektronik kart hata tespiti) başlangıç noktası.
+Bu yöntem, örneğin elektronik kart hata tespiti gibi az veriyle yapılacak projeler için iyi bir başlangıç noktası.
