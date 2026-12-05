@@ -161,3 +161,7 @@ python dersler/06_nesne_tespiti_yolo/karsilastir.py                 # A ve B yan
 GPU varsa `egit.py`'ye `--device 0` ekle.
 
 > **Dürüst not: Bu sonuçlar gerçekte beklenecek sonuçlardan çok daha iyi görünüyor. Verimiz sentetik ve basit: nesneler düz renkli, keskin hatlı ve arka plandan kolayca ayrılıyor. Gerçek bir İHA kamerasında ışık değişir, nesneler küçük, bulanık ve kısmen kapalı olur, arka plan çok daha karmaşıktır. Aynı model gerçek görüntülerde belirgin şekilde daha düşük skor alır. Gerçek bir proje için sonraki adım, gerçek görüntüler toplayıp etiketlemek ve hazır (COCO) ağırlıklardan ince ayar yapmaktır.**
+
+---
+
+**Canlı denemek istersen:** [Kendi kameranda dene](../../kendi_kameranda_dene/) · [Ana sayfa](../../README.md)

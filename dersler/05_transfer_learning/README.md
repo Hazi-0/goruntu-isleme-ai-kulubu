@@ -108,3 +108,7 @@ Bu yüzden gerçek hayatta neredeyse hiçbir görüntü projesi sıfırdan başl
 - **Gimbal projesindeki FOMO modeli** ([ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal)) de böyle çalışıyor: Edge Impulse, önceden eğitilmiş bir MobileNetV2 gövdesinin üstüne hedefin için yeni bir kafa eğitiyor. Bu sayede birkaç yüz kendi fotoğrafınla bir model elde edebiliyorsun.
 - **[06 · YOLO](../06_nesne_tespiti_yolo/)** dersinde aynı karşılaştırmayı bir nesne tespit modeliyle yapıyoruz: Bölüm A modeli sıfırdan, Bölüm B ise COCO'da önceden eğitilmiş ağırlıklardan başlatıyor.
 - Az veriyle yapılacak her proje (elektronik kart hata tespiti, belirli bir nesneyi tanıma vb.) için başlangıç noktası budur.
+
+---
+
+**Sıradaki ders:** [06 · Nesne Tespiti (YOLO)](../06_nesne_tespiti_yolo/) · [Ana sayfa](../../README.md)
