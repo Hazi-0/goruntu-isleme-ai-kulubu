@@ -35,6 +35,15 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 | **04 · Grad-CAM** | **05 · Transfer learning** | **06 · YOLOv8** |
 | <img src="dersler/04_ilk_cnn/ciktilar/gradcam.png" width="280"> | <img src="dersler/05_transfer_learning/ciktilar/etiket_sayisi_vs_dogruluk.png" width="280"> | <img src="dersler/06_nesne_tespiti_yolo/a_sifirdan/ciktilar/video_tespit.gif" width="280"> |
 
+## Kendi kameranda dene
+
+Bilgisayarının kamerasıyla canlı çalışan iki demo ([`kendi_kameranda_dene/`](kendi_kameranda_dene/)):
+
+| Demo | Ne yapıyor? |
+|---|---|
+| [Yüz tespiti (Haar Cascade)](kendi_kameranda_dene/1_yuz_tespiti_haar/) | Kameradaki yüzleri (istersen gözleri de) kutu içine alır |
+| [Renk analizi](kendi_kameranda_dene/2_renk_analizi/) | Kameradaki kırmızı, yeşil ve mavi nesneleri bulup kutu içine alır |
+
 ## Projeler: gerçek hayatta nerede kullanılıyor?
 
 Derslerde öğrendiklerimizin gerçek bir projede nasıl kullanıldığına örnek olarak, hâlâ geliştirdiğim **hedef takip eden gimbal** projesinin ([ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal)) Python simülasyonunu ekledim. Gerçek sistem ESP32-CAM + STM32 + servolarla çalışıyor; buradaki ise donanımsız, tamamen Python'da çalışan ikizi.
@@ -81,6 +90,7 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 │   └── 06_nesne_tespiti_yolo/       veri_uret.py · egit.py · tahmin_et.py · karsilastir.py
 │       ├── a_sifirdan/              sıfırdan eğitim çıktıları
 │       └── b_transfer_coco/         COCO'dan transfer learning çıktıları
+├── kendi_kameranda_dene/            canlı kamera demoları (yüz tespiti, renk analizi)
 ├── projeler/
 │   └── gimbal_takip_simulasyonu/
 ├── data/                            (git dışı) veri setleri
