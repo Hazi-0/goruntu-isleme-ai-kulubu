@@ -24,7 +24,8 @@ train_tf = T.Compose([T.RandomHorizontalFlip(), T.RandomAffine(8, translate=(0.0
 test_tf = T.Compose([T.ToTensor(), T.Normalize((0.286,), (0.353,))])
 train = torchvision.datasets.FashionMNIST(DATA, train=True, download=True, transform=train_tf)
 test = torchvision.datasets.FashionMNIST(DATA, train=False, download=True, transform=test_tf)
-tl = torch.utils.data.DataLoader(train, batch_size=128, shuffle=True, num_workers=2)
+# Windows’ta alt süreçler scripti baştan çalıştırır; orada tek süreçle yükle
+tl = torch.utils.data.DataLoader(train, batch_size=128, shuffle=True, num_workers=0 if os.name == "nt" else 2)
 vl = torch.utils.data.DataLoader(test, batch_size=512)
 
 
