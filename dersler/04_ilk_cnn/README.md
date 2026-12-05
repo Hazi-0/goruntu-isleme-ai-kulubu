@@ -3,6 +3,8 @@
 > **Kaynak:** dl4cv · *Lesson 04 – Building Your First Convolutional Neural Network* (Keras → PyTorch)
 > **Kod:** [`ilk_cnn.py`](ilk_cnn.py) · **Süre:** CPU'da ~2-3 dk
 
+> **Okumadan önce: [Soru-Cevap](SORU_CEVAP.md)** — train/test, overfitting, veri artırma, model gömleği nasıl tanıyor, filtredeki 9 sayı ne demek… · **Videolar:** [3Blue1Brown · Konvolüsyon](https://www.youtube.com/watch?v=KuXjwB4LzSA), [Computerphile · Sobel](https://www.youtube.com/watch?v=uihBwtPIBxM), [CNN nasıl çalışır?](https://www.youtube.com/watch?v=QzY57FaENXg)
+
 Fashion-MNIST (70.000 küçük kıyafet görüntüsü, 10 sınıf) üzerinde küçük bir CNN eğitiyor, sonra modelin **ne öğrendiğini** ve **nerede yanıldığını** inceliyoruz.
 
 ```bash

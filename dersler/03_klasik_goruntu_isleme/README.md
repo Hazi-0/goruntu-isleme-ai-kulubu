@@ -3,6 +3,8 @@
 > **Kaynak:** Image Fundamentals (renk uzayları) + dl4cv *Lesson 07* (tıbbi görüntüye giriş)
 > **Kod:** [`klasik_cv.py`](klasik_cv.py) · **Süre:** ~5 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (yapay zekâ var mı, 21 mi 24 mü, ORB nedir…)
+
 Derin öğrenmeye geçmeden önce: eşikleme, morfoloji, Hough dönüşümü, renk uzayı segmentasyonu, Haar Cascade ve ORB ile neler yapılabilir?
 
 ```bash

@@ -3,6 +3,8 @@
 > **Kaynak:** dl4cv · *Lesson 03 – Guide to Convolutional Neural Networks*
 > **Kod:** [`konvolusyon_filtreler.py`](konvolusyon_filtreler.py) · **Süre:** ~5 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (çekirdek nedir, pooling, interpolasyon, median neden kazandı…) · **Videolar:** [3Blue1Brown · Konvolüsyon](https://www.youtube.com/watch?v=KuXjwB4LzSA), [Computerphile · Sobel](https://www.youtube.com/watch?v=uihBwtPIBxM)
+
 Konvolüsyon, küçük bir sayı penceresinin (çekirdek) görüntü üzerinde kayarak her noktada **çarp ve topla** yapmasıdır. CNN'lerin temel yapı taşı budur.
 
 ```bash
