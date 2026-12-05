@@ -9,12 +9,12 @@ Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar, canlı ka
 > **Hızlı demo** (Windows, Anaconda Prompt; kurulum yapılmışsa):
 > ```bat
 > conda activate cv
-> cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu
+> cd %USERPROFILE%\Documents\goruntu-isleme-ai-kulubu
 > python dersler\03_klasik_goruntu_isleme\klasik_cv.py
 > ```
 >
 > **Komut yazmadan: `demo.bat`**
-> 1. Dosya Gezgini'nde repo klasörünü (`Belgeler\goruntu_-sleme_ai_kulubu`) aç.
+> 1. Dosya Gezgini'nde repo klasörünü (`Belgeler\goruntu-isleme-ai-kulubu`) aç.
 > 2. **`demo.bat`** dosyasına çift tıkla. Siyah bir pencere açılır; `cv` ortamını kendisi etkinleştirir ve numaralı bir menü gösterir.
 > 3. Demonun numarasını yaz (ör. `3` ya da `K2`) ve Enter'a bas.
 > 4. Bitince çıktı klasörü kendiliğinden açılır. Enter ile menüye dönersin, `0` ile çıkarsın.
@@ -66,8 +66,8 @@ Derslerde öğrendiklerimizin gerçek bir projede nasıl kullanıldığına örn
 > **Windows + Anaconda için adım adım rehber: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)** (beklenen çıktılar ve sık hatalar dahil)
 
 ```bash
-git clone https://github.com/Hazi-0/goruntu_-sleme_ai_kulubu
-cd goruntu_-sleme_ai_kulubu
+git clone https://github.com/Hazi-0/goruntu-isleme-ai-kulubu
+cd goruntu-isleme-ai-kulubu
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate  (veya: conda create -n cv python=3.11)
 pip install -r requirements.txt
 

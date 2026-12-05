@@ -11,7 +11,7 @@ Bu klasördeki iki demo, bilgisayarının kamerasıyla **canlı** çalışıyor.
 
 ```bat
 conda activate cv
-cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu
+cd %USERPROFILE%\Documents\goruntu-isleme-ai-kulubu
 python kendi_kameranda_dene\1_yuz_tespiti_haar\yuz_tespiti.py
 python kendi_kameranda_dene\2_renk_analizi\renk_analizi.py
 ```

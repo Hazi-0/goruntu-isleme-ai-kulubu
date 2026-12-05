@@ -11,11 +11,13 @@ Bu rehber hiç kurulum yapmamış birinin, repodaki her dersi kendi bilgisayarı
 
 ```bat
 cd %USERPROFILE%\Documents
-git clone https://github.com/Hazi-0/goruntu_-sleme_ai_kulubu
-cd goruntu_-sleme_ai_kulubu
+git clone https://github.com/Hazi-0/goruntu-isleme-ai-kulubu
+cd goruntu-isleme-ai-kulubu
 ```
 
 > Repoyu daha önce indirdiysen güncellemek için: `git pull`
+>
+> **Not:** Repo eskiden `goruntu_-sleme_ai_kulubu` adını taşıyordu. Daha önce o adla indirdiysen klasörün eski adıyla kalır ve sorunsuz çalışır; aşağıdaki komutlarda klasör adını kendi klasörünün adıyla değiştirmen yeterli.
 
 ## 2. Python ortamını kur (~5-10 dk, bir kez)
 
@@ -25,7 +27,7 @@ conda activate cv
 pip install -r requirements.txt
 ```
 
-Her yeni Anaconda Prompt penceresinde önce `cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu` ve `conda activate cv` yazman yeterli.
+Her yeni Anaconda Prompt penceresinde önce `cd %USERPROFILE%\Documents\goruntu-isleme-ai-kulubu` ve `conda activate cv` yazman yeterli.
 
 Kontrol: `python -c "import cv2, torch, ultralytics; print(cv2.__version__)"` → `4.x` yazmalı.
 
@@ -54,7 +56,7 @@ Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Kl
 > **Önce bir kez kurulum gerekli:** `cv` ortamı oluşturulmuş ve `pip install -r requirements.txt` yapılmış olmalı (yukarıdaki 1. ve 2. adım). Kurulum yoksa `demo.bat` bunu fark edip ne yapman gerektiğini ekrana yazar.
 
 **Adım adım:**
-1. **Dosya Gezgini**'ni aç ve `Belgeler\goruntu_-sleme_ai_kulubu` klasörüne git.
+1. **Dosya Gezgini**'ni aç ve `Belgeler\goruntu-isleme-ai-kulubu` klasörüne git.
 2. Klasördeki **`demo.bat`** dosyasına **çift tıkla**. (Dosya uzantıları gizliyse adı sadece `demo` görünür; türü "Windows Toplu İş Dosyası" yazar.)
 3. Siyah bir komut penceresi açılır. Dosya önce Anaconda'yı bulup `cv` ortamını **kendisi etkinleştirir**, sonra şu menüyü gösterir:
 
@@ -78,7 +80,7 @@ Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Kl
 6. Komut penceresinde **Enter**'a basınca menüye dönersin. Çıkmak için **`0`** yaz ve Enter'a bas (ya da pencereyi kapat).
 
 **Sık sorunlar:**
-- *Pencere açılıp hemen kapanıyor:* Anaconda Prompt'u açıp `cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu` ve `demo.bat` yaz; hata mesajını görürsün.
+- *Pencere açılıp hemen kapanıyor:* Anaconda Prompt'u açıp `cd %USERPROFILE%\Documents\goruntu-isleme-ai-kulubu` ve `demo.bat` yaz; hata mesajını görürsün.
 - *"cv ortamı bulunamadı" yazıyor:* Kurulum adımları (1-2) yapılmamış ya da Anaconda farklı bir klasöre kurulmuş. Anaconda Prompt'tan `conda activate cv` sonra `demo.bat` yazarak da başlatabilirsin.
 
 ## 4. YOLO (Ders 06): iki bölüm
