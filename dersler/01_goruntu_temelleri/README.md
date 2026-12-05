@@ -27,12 +27,3 @@ python dersler/01_goruntu_temelleri/goruntu_temelleri.py
 |---|---|
 | HWC → CHW + ImageNet standardizasyonu → geri dönüş, maksimum piksel farkı | **0** |
 | Standardize edilmiş değer aralığı | -2,12 … 2,64 |
-
-## Akılda kalsın
-- OpenCV/PIL **HWC**, PyTorch **CHW** ister.
-- Üç ön işleme aşaması: `uint8 [0,255]` → `float [0,1]` → standardize (`(x - ortalama) / sapma`).
-- En sık hatalar hata mesajı vermez: yanlış kanal sırası, unutulan normalizasyon, yanlış dtype.
-
-## Kendin dene
-1. `img[..., ::-1]` satırını kaldırıp yerine `cv2.cvtColor(img, cv2.COLOR_RGB2BGR)` yaz; sonuç aynı mı?
-2. Gri tonlamayı bir 1×1 konvolüsyon olarak yaz (kaynak dersin "zor" alıştırması).

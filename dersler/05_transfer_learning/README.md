@@ -63,7 +63,3 @@ m.fc = torch.nn.Linear(m.fc.in_features, SINIF_SAYISI)      # yeni kafa
 ```
 
 Bu, [sunumdaki Öneri 3'ün](../../sunum/) (elektronik kart hata tespiti) başlangıç noktası.
-
-## Kendin dene
-1. `adim=400` değerini 1000'e çıkar: sıfırdan eğitim ile ince ayar arasındaki fark nasıl değişiyor?
-2. Dondurulmuş gövdede sadece **son** konvolüsyon katmanını çöz (`c3`, `b3`); sonuç nereye oturuyor?

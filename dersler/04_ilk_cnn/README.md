@@ -37,12 +37,3 @@ Veri artırma (yatay çevirme, küçük kaydırma/döndürme), AdamW, OneCycle �
 ![Grad-CAM](ciktilar/gradcam.png)
 
 ![Tahminler](ciktilar/tahminler.png)
-
-## Akılda kalsın
-- Test doğruluğunun eğitimden yüksek olması normal: eğitimde dropout ve veri artırma modeli bilerek zorlaştırır.
-- "Model kurmak çoğunlukla neden yanıldığını anlamaktır." Gömlek hatası model değil **veri çözünürlüğü** problemi.
-- Eğitilen ağırlıklar `ciktilar/kucuk_cnn.pt` olarak kaydedilir ve [05 · Transfer Learning](../05_transfer_learning/) dersinde kullanılır.
-
-## Kendin dene
-1. Epoch sayısını 10'a çıkar; doğruluk nereye kadar yükseliyor?
-2. Veri artırmayı kapat (`train_tf`'den RandomAffine'i sil): overfitting başlıyor mu?
