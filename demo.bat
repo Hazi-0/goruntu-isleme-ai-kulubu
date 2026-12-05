@@ -52,6 +52,10 @@ echo   6. Gimbal takip simülasyonu     (20 sn)
 echo   7. YOLO A tahmin (sıfırdan)     (önce 8)
 echo   8. YOLO A: veri üret + sıfırdan 10 epoch eğit (10-15 dk)
 echo   9. YOLO B: COCO'dan transfer, eğit + tahmin + karşılaştır (~45 dk, internet)
+echo.
+echo   Kendi kameranda dene (canlı, q ile çık):
+echo   K1. Yüz tespiti (Haar Cascade)
+echo   K2. Renk analizi (kırmızı / yeşil / mavi)
 echo   0. Çıkış
 echo.
 set "secim="
@@ -65,6 +69,8 @@ if "%secim%"=="6" goto d6
 if "%secim%"=="7" goto d7
 if "%secim%"=="8" goto d8
 if "%secim%"=="9" goto d9
+if /i "%secim%"=="K1" goto k1
+if /i "%secim%"=="K2" goto k2
 if "%secim%"=="0" goto son
 goto menu
 
@@ -125,6 +131,13 @@ goto bitti
 echo.
 echo COCO eğitimi başarısız oldu. İnternet bağlantısını kontrol edin (yolov8n.pt indirilmeli).
 pause
+goto menu
+
+:k1
+python kendi_kameranda_dene\1_yuz_tespiti_haar\yuz_tespiti.py
+goto menu
+:k2
+python kendi_kameranda_dene\2_renk_analizi\renk_analizi.py
 goto menu
 
 :bitti
