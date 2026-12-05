@@ -27,13 +27,13 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 | 03 | [Klasik görüntü işleme](dersler/03_klasik_goruntu_isleme/) | Image Fundamentals, dl4cv 07 | Para sayma: eşikleme 21 → Hough **24/24** | 5 sn |
 | 04 | [İlk CNN](dersler/04_ilk_cnn/) | dl4cv 04 | Fashion-MNIST **%87,2**, 94K parametre, Grad-CAM | 2-3 dk |
 | 05 | [Transfer learning](dersler/05_transfer_learning/) | dl4cv 06 | 100 görüntüyle ince ayar **%90,6** (sıfırdan %76,7) | 15-20 dk |
-| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | Sıfırdan eğitilen YOLOv8n: mAP@0.5 **0,964**, CPU'da 18 ms/kare | ~35 dk |
+| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | A: sıfırdan YOLOv8n, mAP@0.5 **0,964**, CPU'da 18 ms/kare · B: COCO'dan transfer learning | 2 × ~45 dk |
 
 | 01 · Renk uzayları | 02 · Filtreler | 03 · Para sayma |
 |---|---|---|
 | <img src="dersler/01_goruntu_temelleri/ciktilar/renk_uzaylari.png" width="280"> | <img src="dersler/02_konvolusyon_ve_filtreler/ciktilar/filtreler.png" width="280"> | <img src="dersler/03_klasik_goruntu_isleme/ciktilar/para_sayma.png" width="280"> |
 | **04 · Grad-CAM** | **05 · Transfer learning** | **06 · YOLOv8** |
-| <img src="dersler/04_ilk_cnn/ciktilar/gradcam.png" width="280"> | <img src="dersler/05_transfer_learning/ciktilar/etiket_sayisi_vs_dogruluk.png" width="280"> | <img src="dersler/06_nesne_tespiti_yolo/ciktilar/video_tespit.gif" width="280"> |
+| <img src="dersler/04_ilk_cnn/ciktilar/gradcam.png" width="280"> | <img src="dersler/05_transfer_learning/ciktilar/etiket_sayisi_vs_dogruluk.png" width="280"> | <img src="dersler/06_nesne_tespiti_yolo/a_sifirdan/ciktilar/video_tespit.gif" width="280"> |
 
 ## Projeler: gerçek hayatta nerede kullanılıyor?
 
@@ -59,8 +59,11 @@ python dersler/03_klasik_goruntu_isleme/klasik_cv.py
 python dersler/04_ilk_cnn/ilk_cnn.py
 python dersler/05_transfer_learning/transfer_learning.py      # 04'ün ağırlıklarını kullanır
 python dersler/06_nesne_tespiti_yolo/veri_uret.py
-python dersler/06_nesne_tespiti_yolo/egit.py                  # GPU varsa: --device 0
-python dersler/06_nesne_tespiti_yolo/tahmin_et.py
+python dersler/06_nesne_tespiti_yolo/egit.py --mod sifirdan  # A: sıfırdan (GPU varsa: --device 0)
+python dersler/06_nesne_tespiti_yolo/tahmin_et.py --mod sifirdan
+python dersler/06_nesne_tespiti_yolo/egit.py --mod coco      # B: COCO'dan transfer learning
+python dersler/06_nesne_tespiti_yolo/tahmin_et.py --mod coco
+python dersler/06_nesne_tespiti_yolo/karsilastir.py
 python projeler/gimbal_takip_simulasyonu/gimbal_takip_sim.py
 ```
 
@@ -75,7 +78,9 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 │   ├── 03_klasik_goruntu_isleme/
 │   ├── 04_ilk_cnn/
 │   ├── 05_transfer_learning/
-│   └── 06_nesne_tespiti_yolo/       veri_uret.py · egit.py · tahmin_et.py
+│   └── 06_nesne_tespiti_yolo/       veri_uret.py · egit.py · tahmin_et.py · karsilastir.py
+│       ├── a_sifirdan/              sıfırdan eğitim çıktıları
+│       └── b_transfer_coco/         COCO'dan transfer learning çıktıları
 ├── projeler/
 │   └── gimbal_takip_simulasyonu/
 ├── data/                            (git dışı) veri setleri
