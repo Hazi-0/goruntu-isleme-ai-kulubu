@@ -1,7 +1,7 @@
 <h1 align="center">Görüntü İşleme · AR-GE AI Kulübü</h1>
 
 <p align="center">
-Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım projeleri.<br>
+Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar, canlı kamera demoları ve bir gerçek hayat projesi.<br>
 <img src="projeler/gimbal_takip_simulasyonu/ciktilar/takip.gif" width="480" alt="Gimbal takip simülasyonu (temsili İHA görüntüsü)"><br><sub>Simülasyon: temsili İHA görüntüsünde araç takibi (gerçek çekim değil)</sub>
 </p>
 
