@@ -42,7 +42,7 @@ Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Kl
 | 03 | `python dersler\03_klasik_goruntu_isleme\klasik_cv.py` | 5 sn | `Hough ile bulunan bozuk para: 24`, `Bulunan yüz: 1` | `para_sayma.png`, `renk_segmentasyonu.png`, `yuz_tespiti.png`, `orb_eslesme.png` |
 | 04 | `python dersler\04_ilk_cnn\ilk_cnn.py` | 2-5 dk | Her epoch'ta doğruluk; sonda ~`test doğruluğu 0.87` | `egitim_egrisi.png`, `karisiklik_matrisi.png`, `gradcam.png`, … ve `kucuk_cnn.pt` |
 | 05 | `python dersler\05_transfer_learning\transfer_learning.py` | 15-25 dk | 18 satır sonuç, sonda iki tablo | `etiket_sayisi_vs_dogruluk.png`, `ogrenme_egrileri.png`, `sonuclar.md` |
-| G | `python projeler\gimbal_takip_simulasyonu\gimbal_takip_sim.py` | 20 sn | `PID ort. takip hatası: ~12px` | `takip.gif`, `takip_hatasi.png` |
+| G | `python projeler\gimbal_takip_simulasyonu\gimbal_takip_sim.py` | 20 sn | `PID   ort. takip hatası: 11.4px` | `takip.gif`, `takip_hatasi.png` |
 
 - Ders 04 ilk çalıştırmada Fashion-MNIST'i (~30 MB) internetten indirir.
 - **Ders 05, Ders 04'ün kaydettiği modeli kullanır**: önce 04'ü çalıştır.

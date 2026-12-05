@@ -2,7 +2,7 @@
 
 <p align="center">
 Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım projeleri.<br>
-<img src="projeler/gimbal_takip_simulasyonu/ciktilar/takip.gif" width="640" alt="Gimbal takip simülasyonu">
+<img src="projeler/gimbal_takip_simulasyonu/ciktilar/takip.gif" width="480" alt="Gimbal takip simülasyonu (temsili İHA görüntüsü)"><br><sub>Simülasyon: temsili İHA görüntüsünde araç takibi (gerçek çekim değil)</sub>
 </p>
 
 > [!TIP]
@@ -35,11 +35,13 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 | **04 · Grad-CAM** | **05 · Transfer learning** | **06 · YOLOv8** |
 | <img src="dersler/04_ilk_cnn/ciktilar/gradcam.png" width="280"> | <img src="dersler/05_transfer_learning/ciktilar/etiket_sayisi_vs_dogruluk.png" width="280"> | <img src="dersler/06_nesne_tespiti_yolo/ciktilar/video_tespit.gif" width="280"> |
 
-## Projeler
+## Projeler: gerçek hayatta nerede kullanılıyor?
+
+Derslerde öğrendiklerimizin gerçek bir projede nasıl kullanıldığına örnek olarak, hâlâ geliştirdiğim **hedef takip eden gimbal** projesinin ([ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal)) Python simülasyonunu ekledim. Gerçek sistem ESP32-CAM + STM32 + servolarla çalışıyor; buradaki ise donanımsız, tamamen Python'da çalışan ikizi.
 
 | Proje | Ne yapıyor? | Sonuç |
 |---|---|---|
-| [Gimbal takip simülasyonu](projeler/gimbal_takip_simulasyonu/) | [ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal) sisteminin donanımsız ikizi: tespit → CRC-8'li UART paketi → pan/tilt PID | Takip hatası P: 36 px → **PID: 12 px**; CRC bozuk paketlerin **8/8**'ini yakaladı |
+| [Gimbal takip simülasyonu](projeler/gimbal_takip_simulasyonu/) | Temsili bir İHA görüntüsünde yoldaki aracı bulur, görüntü merkezine olan hatayı CRC-8'li UART paketiyle gönderir, pan/tilt PID ile kamerayı çevirip hedefi ortada tutar | Takip hatası P: 29 px → **PID: 11 px**; CRC bozuk paketlerin **8/8**'ini yakaladı |
 
 ## Kurulum ve çalıştırma
 

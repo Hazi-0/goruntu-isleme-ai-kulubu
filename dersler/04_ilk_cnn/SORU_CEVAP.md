@@ -43,7 +43,7 @@ Sadece **60.000 eğitim resmine**, ve her tur (epoch) **anında, rastgele**. Dis
 - %50 ihtimalle yatay çevriliyor,
 - ±8° döndürülüyor ve %8'e kadar kaydırılıyor.
 
-4 turda model 60.000 × 4 = **240.000 farklı görünüm** görmüş oluyor. Ama bunlar gerçekten yeni resim kadar değerli değil; aynı tişörtün biraz yamuk hali hâlâ aynı tişört. Faydası şu: model "tişört biraz dönükse de tişörttür" diye **dönme, kayma ve ışık değişimine karşı dayanıklı** olmayı öğreniyor.
+4 turda model 60.000 × 4 = **240.000 farklı görünüm** görmüş oluyor. Ama bunlar gerçekten yeni resim kadar değerli değil; aynı tişörtün biraz yamuk hali hâlâ aynı tişört. Faydası şu: model "tişört biraz dönükse de tişörttür" diye **dönmeye, kaymaya ve aynalanmaya karşı dayanıklı** olmayı öğreniyor.
 
 ## 4. Model bir gömleği nasıl tanıyor?
 
@@ -121,6 +121,50 @@ Başka örnekler:
 - **Yatay kenar:** aynı Sobel'in 90° döndürülmüşü (üst satır negatif, alt satır pozitif).
 
 Bu çarp-topla işlemini kendimiz yazıp OpenCV ile karşılaştırdık → [02 · Konvolüsyon](../02_konvolusyon_ve_filtreler/).
+
+## 8. Epoch (tur) nedir?
+
+Bir epoch, **eğitim setindeki 60.000 resmin hepsinin modele bir kez gösterilmesi** demek. Ders kitabını baştan sona bir kez okumak gibi düşünebilirsin. "4 epoch" = kitabı 4 kez okumak.
+
+Sık karışan nokta: epoch, "bir resmi kaç kez döndürdüğümüz" değildir. Döndürme/çevirme (veri artırma) her epoch'un **içinde, kendiliğinden** olur; ayrıca bir ayar gerekmez.
+
+Bir epoch tek seferde olmaz, küçük parçalara bölünür: her adımda 128 resim (batch) gösterilir ve sayılar bir kez düzeltilir. 60.000 / 128 ≈ **469 adım = 1 epoch**.
+
+## 9. Her epoch'ta model sıfırdan mı başlıyor?
+
+Hayır. Her epoch, **bir öncekinin bıraktığı ağırlıklardan devam eder**. Kitabı ikinci kez okurken ilk okumada öğrendiklerini unutmazsın.
+
+Örnek bir çalıştırmada test doğruluğu epoch epoch şöyle ilerledi:
+
+| Epoch | Test doğruluğu |
+|---|---|
+| 1 | %75,7 |
+| 2 | %79,8 |
+| 3 | %86,2 |
+| 4 | %87,4 |
+
+Dikkat edersen artış giderek yavaşlıyor: model kolay şeyleri ilk turlarda öğreniyor, sonra geriye zor ayrımlar (gömlek mi tişört mü) kalıyor. Bir noktadan sonra tur eklemek çok az kazandırır, hatta overfitting'e yol açabilir (bkz. 2. soru).
+
+Sonunda öğrenilmiş sayılar `ciktilar/kucuk_cnn.pt` dosyasına kaydediliyor. [05 · Transfer Learning](../05_transfer_learning/) dersi bu dosyayı hazır model olarak kullanıyor.
+
+## 10. Her epoch'ta yeni resimler mi kullanılıyor?
+
+Hayır, **aynı 60.000 resim** kullanılıyor. Değişen iki şey var:
+- **Sıra karıştırılıyor:** model resimleri her turda farklı sırada görüyor, böylece sırayı ezberleyemiyor.
+- **Hafifçe farklı gösteriliyor:** veri artırma yüzünden bir ayakkabı bu turda biraz dönük, öbür turda aynalanmış gelebiliyor. Ama hâlâ aynı ayakkabı; yeni bir resim sayılmaz.
+
+## 11. Terminaldeki çıktıyı nasıl okurum?
+
+- **`100.0%` ile biten satırlar:** Fashion-MNIST veri setinin internetten indirilmesi. Sadece ilk çalıştırmada görünür, sonra `data/` klasöründen okunur.
+- **`Parametre sayısı: 94410`:** modelin içinde öğrenilen sayıların (filtrelerdeki sayılar, bias'lar vb.) toplamı. 5. sorudaki "ağırlıklar" bunlar.
+- **`Epoch 4: eğitim doğruluğu 0.857 | test doğruluğu 0.874`:** her turun sonunda iki not. 0.874 = test resimlerinin %87,4'ü doğru bilindi.
+- **`Kaydedildi.`:** model ve bütün grafikler `ciktilar/` klasörüne yazıldı.
+
+**Eğitim doğruluğu neden testten düşük çıkabiliyor?** İlk bakışta ters gibi gelir, ama burada normal:
+- Eğitim sırasında resimler **döndürülüp kaydırılıyor** (veri artırma) ve **dropout** her adımda nöronların bir kısmını kapatıyor. Yani model eğitimde zorlaştırılmış bir sınava giriyor.
+- Testte resimler **temiz** ve dropout kapalı.
+
+Yani "zor antrenman, kolay maç". Bu aynı zamanda iyi bir işaret: model eğitim resimlerini **ezberlememiş**. Ezberleseydi eğitim doğruluğu testten belirgin şekilde yüksek olurdu (bkz. 2. soru).
 
 ## Videolar
 
