@@ -62,7 +62,7 @@ ax[1].set_title("Doğrulama metrikleri"); ax[1].set_xlabel("Epoch"); ax[1].set_y
 plt.tight_layout(); plt.savefig(f"{OUT}/egitim_egrileri.png", dpi=110); plt.close()
 
 # 3) Sınıf bazında başarı
-m = model.val(data=os.path.join(VERI, "data.yaml"), imgsz=320, device="cpu", verbose=False, plots=False,
+m = model.val(data=os.path.join(VERI, "data.yaml"), imgsz=320, device="cpu", verbose=False, plots=False, workers=0,
               project=os.path.join(BURASI, "calismalar"), name="val", exist_ok=True)
 with open(f"{OUT}/sinif_basari.md", "w") as f:
     f.write("| Sınıf | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |\n|---|---|---|---|---|\n")

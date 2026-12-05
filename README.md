@@ -36,6 +36,8 @@ Takım için proje önerileri ve sunum: [`sunum/`](sunum/)
 
 ## Kurulum ve çalıştırma
 
+> **Windows + Anaconda için adım adım rehber: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)** (beklenen çıktılar ve sık hatalar dahil)
+
 ```bash
 git clone https://github.com/Hazi-0/goruntu_-sleme_ai_kulubu
 cd goruntu_-sleme_ai_kulubu
