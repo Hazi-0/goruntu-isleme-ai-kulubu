@@ -12,7 +12,14 @@ Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım 
 > cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu
 > python dersler\03_klasik_goruntu_isleme\klasik_cv.py
 > ```
-> Ya da repo klasöründeki **`demo.bat`** dosyasına çift tıklayın: numaralı menüden istediğiniz dersi seçin, bitince çıktı klasörü kendiliğinden açılır. İlk kurulum için: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)
+>
+> **Komut yazmadan: `demo.bat`**
+> 1. Dosya Gezgini'nde repo klasörünü (`Belgeler\goruntu_-sleme_ai_kulubu`) aç.
+> 2. **`demo.bat`** dosyasına çift tıkla. Siyah bir pencere açılır; `cv` ortamını kendisi etkinleştirir ve numaralı bir menü gösterir.
+> 3. Demonun numarasını yaz (ör. `3` ya da `K2`) ve Enter'a bas.
+> 4. Bitince çıktı klasörü kendiliğinden açılır. Enter ile menüye dönersin, `0` ile çıkarsın.
+>
+> Bunun için bir kez kurulum (`cv` ortamı + `pip install -r requirements.txt`) yapılmış olmalı. Ayrıntılar: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md#demobat-ile-tek-tıkla-çalıştırma)
 
 Bu repo, kulübün görüntü işleme ekibi için hazırlandı. Her ders tek bir Python scripti; çalıştırınca kendi klasöründeki `ciktilar/` altına görselleri ve sonuç tablolarını üretiyor. **Buradaki bütün görseller bu scriptlerle üretildi.**
 
