@@ -3,6 +3,8 @@
 > **Kaynak:** [AI Engineering from Scratch · Image Fundamentals](https://aiengineeringfromscratch.com/learn/computer-vision/image-fundamentals)
 > **Kod:** [`goruntu_temelleri.py`](goruntu_temelleri.py) · **Süre:** ~3 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (bilgisayar resmi nasıl görür, BGR/RGB, CHW, standardize…)
+
 Bilgisayar bir görüntüyü "resim" olarak değil, **sayı tablosu (tensör)** olarak görür. Bu derste bir fotoğrafı açıp kanallarına ayırıyor, farklı renk uzaylarına çeviriyor ve modele vermeden önceki ön işleme adımlarını deniyoruz.
 
 ```bash
@@ -32,7 +34,3 @@ python dersler/01_goruntu_temelleri/goruntu_temelleri.py
 - OpenCV/PIL **HWC**, PyTorch **CHW** ister.
 - Üç ön işleme aşaması: `uint8 [0,255]` → `float [0,1]` → standardize (`(x - ortalama) / sapma`).
 - En sık hatalar hata mesajı vermez: yanlış kanal sırası, unutulan normalizasyon, yanlış dtype.
-
-## Kendin dene
-1. `img[..., ::-1]` satırını kaldırıp yerine `cv2.cvtColor(img, cv2.COLOR_RGB2BGR)` yaz; sonuç aynı mı?
-2. Gri tonlamayı bir 1×1 konvolüsyon olarak yaz (kaynak dersin "zor" alıştırması).

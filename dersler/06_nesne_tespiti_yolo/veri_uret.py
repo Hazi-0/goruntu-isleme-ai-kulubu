@@ -87,9 +87,42 @@ def yaz(kok, bolum, n, seed, S=320):
                 f.write(f"{c} {(x1 + x2) / 2 / S:.6f} {(y1 + y2) / 2 / S:.6f} {(x2 - x1) / S:.6f} {(y2 - y1) / S:.6f}\n")
 
 
+def ornek_gorsel(cikti_klasoru, seed=42, S=320):
+    """README için: bir sentetik görüntü, etiket dosyası ve YOLO ızgarası gösterimi."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    rng = np.random.default_rng(seed)
+    img, kutular = ornek(rng, S)
+    satirlar = [f"{c} {(x1 + x2) / 2 / S:.3f} {(y1 + y2) / 2 / S:.3f} {(x2 - x1) / S:.3f} {(y2 - y1) / S:.3f}"
+                for c, x1, y1, x2, y2 in kutular]
+    renkler = ["#FFD400", "#00E5FF", "#FF4FA3"]
+    fig, axs = plt.subplots(1, 3, figsize=(15, 5.3))
+    axs[0].imshow(img); axs[0].set_title("1) Üretilen görüntü (320×320)")
+    axs[1].imshow(img); axs[1].set_title("2) Otomatik yazılan etiketler (kutular)")
+    for c, x1, y1, x2, y2 in kutular:
+        axs[1].add_patch(plt.Rectangle((x1, y1), x2 - x1, y2 - y1, fill=False, ec=renkler[c], lw=2.5))
+        axs[1].text(x1, y1 - 4 if y1 > 24 else y2 + 14, SINIFLAR[c], color="black", fontsize=10, backgroundcolor=renkler[c])
+    axs[2].imshow(img); axs[2].set_title("3) YOLO'nun bakışı: ızgara + merkez hücreler")
+    g = S / 10
+    for k in range(11):
+        axs[2].axhline(k * g, color="white", lw=0.6, alpha=0.7); axs[2].axvline(k * g, color="white", lw=0.6, alpha=0.7)
+    for c, x1, y1, x2, y2 in kutular:
+        cx, cy = (x1 + x2) / 2, (y1 + y2) / 2
+        axs[2].add_patch(plt.Rectangle((int(cx // g) * g, int(cy // g) * g), g, g, color=renkler[c], alpha=0.65))
+        axs[2].plot(cx, cy, "o", color="black", ms=4)
+    for ax in axs:
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_xlim(0, S); ax.set_ylim(S, 0)
+    plt.tight_layout(); plt.savefig(os.path.join(cikti_klasoru, "sentetik_ornek.png"), dpi=100); plt.close()
+    with open(os.path.join(cikti_klasoru, "sentetik_ornek_etiket.txt"), "w") as f:
+        f.write("\n".join(satirlar) + "\n")
+    return satirlar
+
+
 if __name__ == "__main__":
     kok = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "sentetik_tespit")
     yaz(kok, "train", 1200, 0); yaz(kok, "val", 200, 1)
     with open(f"{kok}/data.yaml", "w") as f:
         f.write(f"path: {os.path.abspath(kok)}\ntrain: images/train\nval: images/val\nnames:\n" + "".join(f"  {i}: {n}\n" for i, n in enumerate(SINIFLAR)))
+    ornek_gorsel(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ciktilar"))
     print("Veri seti hazır:", kok)

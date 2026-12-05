@@ -49,8 +49,9 @@ echo   3. Klasik görüntü işleme        (5 sn)
 echo   4. İlk CNN                      (2-5 dk)
 echo   5. Transfer learning            (15-25 dk, önce 4)
 echo   6. Gimbal takip simülasyonu     (20 sn)
-echo   7. YOLO tahmin                  (eğitilmiş model gerekir)
-echo   8. YOLO veri üret + 10 epoch eğit (10-15 dk)
+echo   7. YOLO A tahmin (sıfırdan)     (önce 8)
+echo   8. YOLO A: veri üret + sıfırdan 10 epoch eğit (10-15 dk)
+echo   9. YOLO B: COCO'dan transfer, eğit + tahmin + karşılaştır (~45 dk, internet)
 echo   0. Çıkış
 echo.
 set "secim="
@@ -63,6 +64,7 @@ if "%secim%"=="5" goto d5
 if "%secim%"=="6" goto d6
 if "%secim%"=="7" goto d7
 if "%secim%"=="8" goto d8
+if "%secim%"=="9" goto d9
 if "%secim%"=="0" goto son
 goto menu
 
@@ -98,8 +100,8 @@ set "KLASOR=projeler\gimbal_takip_simulasyonu\ciktilar"
 goto bitti
 :d7
 if not exist "dersler\06_nesne_tespiti_yolo\calismalar\sentetik\weights\best.pt" goto d7_model_yok
-python dersler\06_nesne_tespiti_yolo\tahmin_et.py
-set "KLASOR=dersler\06_nesne_tespiti_yolo\ciktilar"
+python dersler\06_nesne_tespiti_yolo\tahmin_et.py --mod sifirdan
+set "KLASOR=dersler\06_nesne_tespiti_yolo\a_sifirdan\ciktilar"
 goto bitti
 :d7_model_yok
 echo.
@@ -108,9 +110,22 @@ pause
 goto menu
 :d8
 python dersler\06_nesne_tespiti_yolo\veri_uret.py
-python dersler\06_nesne_tespiti_yolo\egit.py --epochs 10
+python dersler\06_nesne_tespiti_yolo\egit.py --mod sifirdan --epochs 10
 set "KLASOR=dersler\06_nesne_tespiti_yolo\calismalar\sentetik"
 goto bitti
+:d9
+if not exist "data\sentetik_tespit\data.yaml" python dersler\06_nesne_tespiti_yolo\veri_uret.py
+python dersler\06_nesne_tespiti_yolo\egit.py --mod coco
+if errorlevel 1 goto d9_hata
+python dersler\06_nesne_tespiti_yolo\tahmin_et.py --mod coco
+python dersler\06_nesne_tespiti_yolo\karsilastir.py
+set "KLASOR=dersler\06_nesne_tespiti_yolo\b_transfer_coco\ciktilar"
+goto bitti
+:d9_hata
+echo.
+echo COCO eğitimi başarısız oldu. İnternet bağlantısını kontrol edin (yolov8n.pt indirilmeli).
+pause
+goto menu
 
 :bitti
 echo.
