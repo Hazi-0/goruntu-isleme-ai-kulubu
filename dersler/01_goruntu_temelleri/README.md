@@ -3,6 +3,8 @@
 > **Kaynak:** [AI Engineering from Scratch · Image Fundamentals](https://aiengineeringfromscratch.com/learn/computer-vision/image-fundamentals)
 > **Kod:** [`goruntu_temelleri.py`](goruntu_temelleri.py) · **Süre:** ~3 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (bilgisayar resmi nasıl görür, BGR/RGB, CHW, standardize…)
+
 Bilgisayar bir görüntüyü "resim" olarak değil, **sayı tablosu (tensör)** olarak görür. Bu derste bir fotoğrafı açıp kanallarına ayırıyor, farklı renk uzaylarına çeviriyor ve modele vermeden önceki ön işleme adımlarını deniyoruz.
 
 ```bash
