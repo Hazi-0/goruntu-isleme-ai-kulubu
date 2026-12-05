@@ -1,0 +1,8 @@
+numpy
+opencv-python>=4.8,<5    # 5.x sürümünde CascadeClassifier kaldırıldı
+scikit-image
+scipy
+matplotlib
+pillow
+torch
+torchvision
