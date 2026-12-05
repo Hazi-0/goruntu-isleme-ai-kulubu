@@ -1,12 +1,18 @@
 """06 - Eğitilmiş YOLO modeliyle tahmin, ölçüm ve video (GIF) çıktısı.
 
-Üretir:
+  python dersler/06_nesne_tespiti_yolo/tahmin_et.py --mod sifirdan   -> a_sifirdan/ciktilar/
+  python dersler/06_nesne_tespiti_yolo/tahmin_et.py --mod coco       -> b_transfer_coco/ciktilar/
+
+Üretir (ilgili ciktilar/ klasörüne):
   ciktilar/tahminler.png       doğrulama görüntülerinde tespitler (güven skorlarıyla)
   ciktilar/egitim_egrileri.png kayıp ve mAP eğrileri (results.csv'den)
   ciktilar/sinif_basari.md     sınıf bazında precision / recall / mAP
-  ciktilar/video_tespit.gif    hareket eden hedeflerde kare kare tespit (gimbal senaryosu)
+  ciktilar/video_tespit.gif    hareket eden nesnelerde kare kare tespit (video akışı senaryosu)
   ciktilar/hiz.md              CPU'da kare başına çıkarım süresi
+  ciktilar/karisiklik_matrisi.png, pr_egrisi.png, results.csv  (eğitim klasöründen kopya)
 """
+import argparse
+import shutil
 import os
 import sys
 import time
@@ -23,8 +29,18 @@ BURASI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, BURASI)
 from veri_uret import arka_plan, ciz, SINIFLAR  # noqa: E402
 
-OUT = os.path.join(BURASI, "ciktilar"); os.makedirs(OUT, exist_ok=True)
-RUN = os.path.join(BURASI, "calismalar", "sentetik")
+ap = argparse.ArgumentParser()
+ap.add_argument("--mod", choices=["sifirdan", "coco"], default="sifirdan")
+MOD = ap.parse_args().mod
+OUT = os.path.join(BURASI, "a_sifirdan" if MOD == "sifirdan" else "b_transfer_coco", "ciktilar"); os.makedirs(OUT, exist_ok=True)
+RUN = os.path.join(BURASI, "calismalar", "sentetik" if MOD == "sifirdan" else "coco")
+BASLIK = "sıfırdan eğitildi" if MOD == "sifirdan" else "COCO ağırlıklarından ince ayar"
+if not os.path.exists(os.path.join(RUN, "weights", "best.pt")):
+    raise SystemExit(f"Model yok: önce  python dersler/06_nesne_tespiti_yolo/egit.py --mod {MOD}")
+for kaynak, hedef in [("results.csv", "results.csv"), ("confusion_matrix_normalized.png", "karisiklik_matrisi.png"),
+                      ("BoxPR_curve.png", "pr_egrisi.png")]:
+    if os.path.exists(os.path.join(RUN, kaynak)):
+        shutil.copy(os.path.join(RUN, kaynak), os.path.join(OUT, hedef))
 VERI = os.path.join(BURASI, "..", "..", "data", "sentetik_tespit")
 model = YOLO(os.path.join(RUN, "weights", "best.pt"))
 RENK = {0: (255, 140, 0), 1: (40, 170, 255), 2: (60, 220, 90)}
@@ -45,7 +61,7 @@ for a, yol in zip(ax.ravel(), yollar):
     img = cv2.cvtColor(cv2.imread(yol), cv2.COLOR_BGR2RGB)
     r = model.predict(img, imgsz=320, conf=0.35, verbose=False)[0]
     a.imshow(ciz_kutular(img, r)); a.axis("off")
-plt.suptitle("YOLOv8n (sıfırdan eğitildi): hiç görmediği doğrulama görüntülerinde tespitler", fontsize=15)
+plt.suptitle(f"YOLOv8n ({BASLIK}): hiç görmediği doğrulama görüntülerinde tespitler", fontsize=15)
 plt.tight_layout(); plt.savefig(f"{OUT}/tahminler.png", dpi=90); plt.close()
 
 # 2) Eğitim eğrileri
@@ -63,14 +79,14 @@ plt.tight_layout(); plt.savefig(f"{OUT}/egitim_egrileri.png", dpi=110); plt.clos
 
 # 3) Sınıf bazında başarı
 m = model.val(data=os.path.join(VERI, "data.yaml"), imgsz=320, device="cpu", verbose=False, plots=False, workers=0,
-              project=os.path.join(BURASI, "calismalar"), name="val", exist_ok=True)
-with open(f"{OUT}/sinif_basari.md", "w") as f:
+              project=os.path.join(BURASI, "calismalar"), name=f"val_{MOD}", exist_ok=True)
+with open(f"{OUT}/sinif_basari.md", "w", encoding="utf-8") as f:
     f.write("| Sınıf | Precision | Recall | mAP@0.5 | mAP@0.5:0.95 |\n|---|---|---|---|---|\n")
     for i, c in enumerate(m.box.ap_class_index):
         p_, r_, a50, a = m.box.class_result(i)
         f.write(f"| {SINIFLAR[int(c)]} | {p_:.3f} | {r_:.3f} | {a50:.3f} | {a:.3f} |\n")
     f.write(f"| **Tümü** | {m.box.mp:.3f} | {m.box.mr:.3f} | {m.box.map50:.3f} | {m.box.map:.3f} |\n")
-print(open(f"{OUT}/sinif_basari.md").read())
+print(open(f"{OUT}/sinif_basari.md", encoding="utf-8").read())
 
 # 4) Video: hareket eden üç nesne, kare kare tespit
 rng = np.random.default_rng(7)
@@ -88,6 +104,6 @@ for t in range(60):
 kareler[0].save(f"{OUT}/video_tespit.gif", save_all=True, append_images=kareler[1:], duration=90, loop=0)
 kareler[30].convert("RGB").save(f"{OUT}/video_kare.png")
 ms = 1000 * float(np.median(sureler[5:]))
-with open(f"{OUT}/hiz.md", "w") as f:
+with open(f"{OUT}/hiz.md", "w", encoding="utf-8") as f:
     f.write(f"CPU'da 320x320 görüntü başına medyan çıkarım süresi: **{ms:.0f} ms** (~{1000 / ms:.0f} FPS)\n")
-print(open(f"{OUT}/hiz.md").read())
+print(open(f"{OUT}/hiz.md", encoding="utf-8").read())

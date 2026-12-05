@@ -203,7 +203,7 @@ for ax, (ad, d) in zip(axs, DENEYLER.items()):
 axs[0].set_ylabel("Test doğruluğu (%)"); axs[1].legend()
 plt.tight_layout(); plt.savefig(f"{OUT}/ogrenme_egrileri.png", dpi=120); plt.close()
 
-with open(f"{OUT}/sonuclar.md", "w") as f:
+with open(f"{OUT}/sonuclar.md", "w", encoding="utf-8") as f:
     for ad, d in DENEYLER.items():
         f.write(f"**{d['baslik']}**\n\n| Sınıf başına etiket | " + " | ".join(STRATEJI.values()) + " |\n|---|---|---|---|\n")
         for n in N_LIST:

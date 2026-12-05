@@ -47,24 +47,34 @@ Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Kl
 - Ders 04 ilk çalıştırmada Fashion-MNIST'i (~30 MB) internetten indirir.
 - **Ders 05, Ders 04'ün kaydettiği modeli kullanır**: önce 04'ü çalıştır.
 
-## 4. YOLO (Ders 06): üç adım
+## 4. YOLO (Ders 06): iki bölüm
+
+Ders iki bölümden oluşuyor: **A** modeli sıfırdan eğitir, **B** COCO'da önceden eğitilmiş modelden başlar (transfer learning).
 
 ```bat
 python dersler\06_nesne_tespiti_yolo\veri_uret.py
-python dersler\06_nesne_tespiti_yolo\egit.py --epochs 10
-python dersler\06_nesne_tespiti_yolo\tahmin_et.py
+
+rem Bölüm A: sıfırdan
+python dersler\06_nesne_tespiti_yolo\egit.py --mod sifirdan --epochs 10
+python dersler\06_nesne_tespiti_yolo\tahmin_et.py --mod sifirdan
+
+rem Bölüm B: COCO'dan transfer learning (internet gerekir)
+python dersler\06_nesne_tespiti_yolo\egit.py --mod coco
+python dersler\06_nesne_tespiti_yolo\tahmin_et.py --mod coco
+python dersler\06_nesne_tespiti_yolo\karsilastir.py
 ```
 
 | Adım | Ne yapar? | Süre |
 |---|---|---|
 | `veri_uret.py` | `data\sentetik_tespit\` altına 1.400 görüntü + etiket üretir | 30 sn |
-| `egit.py` | YOLOv8n'i eğitir. Ekranda her epoch için `mAP50` sütununu izle | İşlemcide epoch başına ~1 dk |
-| `tahmin_et.py` | Eğitilen modelle tespit görselleri, tablo ve GIF üretir | 30 sn |
+| `egit.py --mod ...` | YOLOv8n'i eğitir. Ekranda her epoch için `mAP50` sütununu izle | İşlemcide epoch başına ~1 dk |
+| `tahmin_et.py --mod ...` | Eğitilen modelle tespit görselleri, tablo ve GIF üretir | 30 sn |
+| `karsilastir.py` | A ve B'yi epoch epoch yan yana koyar | birkaç sn |
 
-- Hızlı deneme için `--epochs 10` yeterli (bizim denememizde 10. epoch'ta mAP@0.5 ~0,8-0,9). Repodaki sonuç (0,964) `--epochs 40` ile alındı (~40 dk).
+- Hızlı deneme için `--epochs 10` yeterli. Repodaki sonuçlar `--epochs 40` (varsayılan) ile alındı (~45 dk).
 - Ekran kartın (NVIDIA) varsa `--device 0` ekle, dakikalar içinde biter.
-- İnternet varken `--hazir` eklersen YOLO, COCO veri setinde eğitilmiş ağırlıklardan başlar ve çok daha hızlı öğrenir.
-- Çıktılar: `dersler\06_nesne_tespiti_yolo\ciktilar\` (`tahminler.png`, `video_tespit.gif`, `sinif_basari.md`, `hiz.md`). Eğitimin tüm grafikleri: `dersler\06_nesne_tespiti_yolo\calismalar\sentetik\`.
+- Çıktılar: A için `dersler\06_nesne_tespiti_yolo\a_sifirdan\ciktilar\`, B için `dersler\06_nesne_tespiti_yolo\b_transfer_coco\ciktilar\`. Eğitimin tüm grafikleri: `dersler\06_nesne_tespiti_yolo\calismalar\`.
+- `demo.bat` menüsünde 7-8 Bölüm A'yı, 9 Bölüm B'yi çalıştırır.
 
 ## 5. Sık karşılaşılan sorunlar
 
