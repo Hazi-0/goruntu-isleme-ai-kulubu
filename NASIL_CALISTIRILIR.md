@@ -15,7 +15,7 @@ git clone https://github.com/Hazi-0/goruntu_-sleme_ai_kulubu
 cd goruntu_-sleme_ai_kulubu
 ```
 
-> PR henüz merge edilmediyse bir satır daha: `git checkout claude/project-thread-g48wjt`
+> Repoyu daha önce indirdiysen güncellemek için: `git pull`
 
 ## 2. Python ortamını kur (~5-10 dk, bir kez)
 
@@ -30,6 +30,8 @@ Her yeni Anaconda Prompt penceresinde önce `cd %USERPROFILE%\Documents\goruntu_
 Kontrol: `python -c "import cv2, torch, ultralytics; print(cv2.__version__)"` → `4.x` yazmalı.
 
 ## 3. Dersleri sırayla çalıştır
+
+> **Kısa yol:** repo klasöründeki `demo.bat` dosyasına çift tıkla. Ortamı kendisi etkinleştirir, numaralı menüden dersi seçersin, bitince çıktı klasörünü açar.
 
 Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Klasörü açmak için: `start dersler\01_goruntu_temelleri\ciktilar`
 
