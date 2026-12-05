@@ -6,8 +6,10 @@ rem    conda create -n cv python=3.11 -y
 rem    conda activate cv
 rem    pip install -r requirements.txt
 rem ============================================================
-chcp 65001 >nul
+rem <nul: chcp, girdi yonlendirildiginde (echo 1| demo.bat) stdin'i tuketiyor
+chcp 65001 >nul <nul
 setlocal
+set /a BOS=0
 cd /d "%~dp0"
 
 rem --- conda ortamini etkinlestir ---
@@ -60,6 +62,9 @@ echo   0. Çıkış
 echo.
 set "secim="
 set /p "secim=Seçiminiz: "
+rem Girdi akisi bittiyse (arka arkaya 5 bos secim) sonsuz donguye girme
+if defined secim (set /a BOS=0) else (set /a BOS+=1)
+if %BOS% GEQ 5 goto son
 if "%secim%"=="1" goto d1
 if "%secim%"=="2" goto d2
 if "%secim%"=="3" goto d3
