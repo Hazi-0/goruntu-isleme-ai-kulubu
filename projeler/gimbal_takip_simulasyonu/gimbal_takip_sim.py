@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 from PIL import Image
 from skimage import data
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "outputs")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ciktilar")
 os.makedirs(OUT, exist_ok=True)
 
 W, H = 160, 120                      # ESP32-CAM düşük çözünürlük (QQVGA)
@@ -143,8 +143,8 @@ ex = make_packet(42, (80.5, 60.2, 0.9))
 print("Örnek paket (hex):", ex.hex(" "), "| çözüldü:", parse_packet(ex))
 
 imgs = [Image.fromarray(f).quantize(64) for f in frames]
-imgs[0].save(f"{OUT}/05_takip.gif", save_all=True, append_images=imgs[1:], duration=100, loop=0)
-imgs[len(imgs) // 3].save(f"{OUT}/05_takip_kare.png")
+imgs[0].save(f"{OUT}/takip.gif", save_all=True, append_images=imgs[1:], duration=100, loop=0)
+imgs[len(imgs) // 3].save(f"{OUT}/takip_kare.png")
 
 plt.figure(figsize=(9, 4))
 plt.plot(e_p, label=f"Sadece P (ort. {e_p.mean():.0f}px)", alpha=.85)
@@ -152,4 +152,4 @@ plt.plot(e_pid, label=f"PID (ort. {e_pid.mean():.0f}px)", lw=2)
 plt.axvline(150, color="gray", ls="--"); plt.text(152, plt.ylim()[1] * .9, "ani manevra", color="gray")
 plt.xlabel("Kare"); plt.ylabel("Hedef ile görüntü merkezi arası (px)")
 plt.title("Gimbal takip hatası: P vs PID"); plt.grid(alpha=.3); plt.legend()
-plt.tight_layout(); plt.savefig(f"{OUT}/05_takip_hatasi.png", dpi=110); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/takip_hatasi.png", dpi=110); plt.close()

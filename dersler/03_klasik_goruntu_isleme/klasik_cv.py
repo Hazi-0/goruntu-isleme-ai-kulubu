@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from skimage import data
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "outputs")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ciktilar")
 os.makedirs(OUT, exist_ok=True)
 
 # 1) Bozuk para sayma: adaptif eşikleme + morfoloji + bağlantılı bileşenler
@@ -40,7 +40,7 @@ ax[0].imshow(coins, cmap="gray"); ax[0].set_title("Giriş (gerçekte 24 para)")
 ax[1].imshow(clean, cmap="gray"); ax[1].set_title(f"Naif eşikleme: {naive} bileşen (yapışanlar birleşti)")
 ax[2].imshow(vis); ax[2].set_title(f"Hough çemberleri: {len(circles)} para")
 for a in ax: a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/03_para_sayma.png", dpi=100); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/para_sayma.png", dpi=100); plt.close()
 
 # 2) Renk uzayı ile segmentasyon: patoloji görüntüsünde kahverengi (DAB) boyalı hücreleri bulma
 #    RGB -> HED (Hematoksilen-Eozin-DAB) dönüşümü, boyaları ayrı kanallara ayırır.
@@ -63,7 +63,7 @@ ax[0].imshow(img); ax[0].set_title("Giriş: immünohistokimya kesiti")
 ax[1].imshow(dab_u8, cmap="gray"); ax[1].set_title("HED uzayı: DAB (kahverengi boya) kanalı")
 ax[2].imshow(seg); ax[2].set_title(f"Otsu eşikleme: {n_cells} pozitif bölge (%{100 * (mask > 0).mean():.0f} alan)")
 for a in ax: a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/03_renk_segmentasyonu.png", dpi=100); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/renk_segmentasyonu.png", dpi=100); plt.close()
 
 # 3) Haar Cascade ile yüz tespiti (Viola-Jones, 2001)
 astro = data.astronaut()
@@ -75,7 +75,7 @@ for (x, y, w, h) in faces:
     cv2.putText(det, "yuz", (x, y - 8), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
 print("Bulunan yüz:", len(faces))
 plt.figure(figsize=(6, 6)); plt.imshow(det); plt.title(f"Haar Cascade: {len(faces)} yüz"); plt.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/03_yuz_tespiti.png", dpi=100); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/yuz_tespiti.png", dpi=100); plt.close()
 
 # 4) ORB özellik eşleme: döndürülmüş + ölçeklenmiş görüntüde aynı noktaları bul
 g1 = cv2.cvtColor(astro, cv2.COLOR_RGB2GRAY)
@@ -87,4 +87,4 @@ matches = sorted(cv2.BFMatcher(cv2.NORM_HAMMING, crossCheck=True).match(d1, d2),
 mimg = cv2.drawMatches(g1, k1, g2, k2, matches, None, flags=2)
 print("ORB eşleşme (ilk 40 gösterildi):", len(matches))
 plt.figure(figsize=(14, 7)); plt.imshow(mimg); plt.title("ORB: 25° döndürülmüş ve %70 küçültülmüş görüntüde eşleşen noktalar"); plt.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/03_orb_eslesme.png", dpi=90); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/orb_eslesme.png", dpi=90); plt.close()

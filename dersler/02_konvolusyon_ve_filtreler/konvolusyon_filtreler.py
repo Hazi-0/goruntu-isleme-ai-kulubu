@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from skimage import data
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "outputs")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ciktilar")
 os.makedirs(OUT, exist_ok=True)
 
 gray = cv2.cvtColor(data.astronaut(), cv2.COLOR_RGB2GRAY).astype(np.float32)
@@ -46,7 +46,7 @@ panels = [("Gri giriş", gray)] + list(res.items()) + [("Gradyan büyüklüğü"
 for a, (t, im) in zip(ax.ravel(), panels):
     a.imshow(np.abs(im) if "Sobel" in t else im, cmap="gray"); a.set_title(t); a.axis("off")
 ax.ravel()[-1].axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/02_filtreler.png", dpi=100); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/filtreler.png", dpi=100); plt.close()
 
 # Gürültü giderme: Gaussian vs Median
 rng = np.random.default_rng(0)
@@ -57,5 +57,5 @@ fig, ax = plt.subplots(1, 3, figsize=(15, 5))
 for a, im, t in zip(ax, [noisy, cv2.GaussianBlur(noisy, (5, 5), 0), cv2.medianBlur(noisy, 5)],
                     ["Tuz-biber gürültülü", "Gaussian 5x5", "Median 5x5 (kazanan)"]):
     a.imshow(im, cmap="gray"); a.set_title(t); a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/02_gurultu_giderme.png", dpi=100); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/gurultu_giderme.png", dpi=100); plt.close()
 print("Kaydedildi.")
