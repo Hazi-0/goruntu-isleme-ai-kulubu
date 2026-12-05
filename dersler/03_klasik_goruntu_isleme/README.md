@@ -29,4 +29,9 @@ RGB → **HED** (Hematoksilen-Eozin-DAB) dönüşümüyle kahverengi DAB boyası
 |---|---|
 | ![Yüz](ciktilar/yuz_tespiti.png) | ![ORB](ciktilar/orb_eslesme.png) |
 
+## Akılda kalsın
+- Problemin geometrisini bilmek (paralar yuvarlak) çoğu zaman daha büyük modelden değerlidir.
+- Doğru renk uzayı, segmentasyonu tek bir eşiklemeye indirebilir.
+- ORB gibi öznitelik eşleyiciler drone'larda harita çıkarma ve görsel odometrinin temelidir.
+
 > Not: `CascadeClassifier` OpenCV 5.x'te kaldırıldı; `requirements.txt` bu yüzden `opencv-python<5` ister.
