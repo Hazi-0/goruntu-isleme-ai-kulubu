@@ -3,6 +3,8 @@
 > **Kaynak:** Image Fundamentals (renk uzayları) + dl4cv *Lesson 07* (tıbbi görüntüye giriş)
 > **Kod:** [`klasik_cv.py`](klasik_cv.py) · **Süre:** ~5 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (yapay zekâ var mı, 21 mi 24 mü, ORB nedir…)
+
 Derin öğrenmeye geçmeden önce: eşikleme, morfoloji, Hough dönüşümü, renk uzayı segmentasyonu, Haar Cascade ve ORB ile neler yapılabilir?
 
 ```bash
@@ -33,9 +35,5 @@ RGB → **HED** (Hematoksilen-Eozin-DAB) dönüşümüyle kahverengi DAB boyası
 - Problemin geometrisini bilmek (paralar yuvarlak) çoğu zaman daha büyük modelden değerlidir.
 - Doğru renk uzayı, segmentasyonu tek bir eşiklemeye indirebilir.
 - ORB gibi öznitelik eşleyiciler drone'larda harita çıkarma ve görsel odometrinin temelidir.
-
-## Kendin dene
-1. Kendi masandaki paraların fotoğrafını çek, Hough parametrelerini (`param2`, `minRadius`) ona göre ayarla.
-2. HED yerine HSV ile aynı segmentasyonu dene; hangisi daha temiz?
 
 > Not: `CascadeClassifier` OpenCV 5.x'te kaldırıldı; `requirements.txt` bu yüzden `opencv-python<5` ister.

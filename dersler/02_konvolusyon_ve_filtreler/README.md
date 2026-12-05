@@ -3,6 +3,8 @@
 > **Kaynak:** dl4cv · *Lesson 03 – Guide to Convolutional Neural Networks*
 > **Kod:** [`konvolusyon_filtreler.py`](konvolusyon_filtreler.py) · **Süre:** ~5 sn
 
+> Kafana takılan sorular için: **[Soru-Cevap](SORU_CEVAP.md)** (çekirdek nedir, pooling, interpolasyon, median neden kazandı…) · **Videolar:** [3Blue1Brown · Konvolüsyon](https://www.youtube.com/watch?v=KuXjwB4LzSA), [Computerphile · Sobel](https://www.youtube.com/watch?v=uihBwtPIBxM)
+
 Konvolüsyon, küçük bir sayı penceresinin (çekirdek) görüntü üzerinde kayarak her noktada **çarp ve topla** yapmasıdır. CNN'lerin temel yapı taşı budur.
 
 ```bash
@@ -29,7 +31,3 @@ python dersler/02_konvolusyon_ve_filtreler/konvolusyon_filtreler.py
 ## Akılda kalsın
 - Klasik görüntü işlemede çekirdeği **biz seçeriz**; CNN'de çekirdekleri **veri öğretir** (bkz. [04 · İlk CNN](../04_ilk_cnn/)).
 - Gürültünün türüne göre filtre seç: Gauss gürültüsü → Gaussian, tuz-biber → median.
-
-## Kendin dene
-1. Kendi 3×3 çekirdeğini tasarla (ör. çapraz kenar bulucu) ve `kernels` sözlüğüne ekle.
-2. Canny eşiklerini (80, 180) değiştirip kenar sayısının nasıl değiştiğini gözle.
