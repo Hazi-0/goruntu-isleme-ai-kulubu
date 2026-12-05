@@ -1,0 +1,89 @@
+<h1 align="center">Görüntü İşleme · AR-GE AI Kulübü</h1>
+
+<p align="center">
+Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım projeleri.<br>
+<img src="projeler/gimbal_takip_simulasyonu/ciktilar/takip.gif" width="640" alt="Gimbal takip simülasyonu">
+</p>
+
+Bu repo, kulübün görüntü işleme ekibi için hazırlandı. Her ders tek bir Python scripti; çalıştırınca kendi klasöründeki `ciktilar/` altına görselleri ve sonuç tablolarını üretiyor. **Buradaki bütün görseller bu scriptlerle üretildi.**
+
+Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aiengineeringfromscratch.com/learn/computer-vision/image-fundamentals) ve [DavidLandup0/dl4cv](https://github.com/DavidLandup0/dl4cv) (dl4cv Keras kullanıyor; buradaki dersler aynı konuların PyTorch / OpenCV / Ultralytics karşılığı).
+
+## Dersler
+
+| # | Ders | Kaynak | Öne çıkan sonuç | Süre (CPU) |
+|---|---|---|---|---|
+| 01 | [Görüntü temelleri](dersler/01_goruntu_temelleri/) | Image Fundamentals | Görüntü = 512×512×3 tensör; ön işleme gidiş-dönüş farkı **0** | 3 sn |
+| 02 | [Konvolüsyon ve filtreler](dersler/02_konvolusyon_ve_filtreler/) | dl4cv 03 | Sıfırdan `conv2d` = OpenCV (fark **0,0**) | 5 sn |
+| 03 | [Klasik görüntü işleme](dersler/03_klasik_goruntu_isleme/) | Image Fundamentals, dl4cv 07 | Para sayma: eşikleme 21 → Hough **24/24** | 5 sn |
+| 04 | [İlk CNN](dersler/04_ilk_cnn/) | dl4cv 04 | Fashion-MNIST **%87,2**, 94K parametre, Grad-CAM | 2-3 dk |
+| 05 | [Transfer learning](dersler/05_transfer_learning/) | dl4cv 06 | 100 görüntüyle ince ayar **%90,6** (sıfırdan %76,7) | 15-20 dk |
+| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | Sıfırdan eğitilen YOLOv8n: mAP@0.5 **0,964**, CPU'da 18 ms/kare | ~35 dk |
+
+| 01 · Renk uzayları | 02 · Filtreler | 03 · Para sayma |
+|---|---|---|
+| <img src="dersler/01_goruntu_temelleri/ciktilar/renk_uzaylari.png" width="280"> | <img src="dersler/02_konvolusyon_ve_filtreler/ciktilar/filtreler.png" width="280"> | <img src="dersler/03_klasik_goruntu_isleme/ciktilar/para_sayma.png" width="280"> |
+| **04 · Grad-CAM** | **05 · Transfer learning** | **06 · YOLOv8** |
+| <img src="dersler/04_ilk_cnn/ciktilar/gradcam.png" width="280"> | <img src="dersler/05_transfer_learning/ciktilar/etiket_sayisi_vs_dogruluk.png" width="280"> | <img src="dersler/06_nesne_tespiti_yolo/ciktilar/video_tespit.gif" width="280"> |
+
+## Projeler
+
+| Proje | Ne yapıyor? | Sonuç |
+|---|---|---|
+| [Gimbal takip simülasyonu](projeler/gimbal_takip_simulasyonu/) | [ai-target-tracking-gimbal](https://github.com/Hazi-0/ai-target-tracking-gimbal) sisteminin donanımsız ikizi: tespit → CRC-8'li UART paketi → pan/tilt PID | Takip hatası P: 36 px → **PID: 12 px**; CRC bozuk paketlerin **8/8**'ini yakaladı |
+
+Takım için proje önerileri ve sunum: [`sunum/`](sunum/)
+
+## Kurulum ve çalıştırma
+
+> **Windows + Anaconda için adım adım rehber: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)** (beklenen çıktılar ve sık hatalar dahil)
+
+```bash
+git clone https://github.com/Hazi-0/goruntu_-sleme_ai_kulubu
+cd goruntu_-sleme_ai_kulubu
+python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate  (veya: conda create -n cv python=3.11)
+pip install -r requirements.txt
+
+python dersler/01_goruntu_temelleri/goruntu_temelleri.py
+python dersler/02_konvolusyon_ve_filtreler/konvolusyon_filtreler.py
+python dersler/03_klasik_goruntu_isleme/klasik_cv.py
+python dersler/04_ilk_cnn/ilk_cnn.py
+python dersler/05_transfer_learning/transfer_learning.py      # 04'ün ağırlıklarını kullanır
+python dersler/06_nesne_tespiti_yolo/veri_uret.py
+python dersler/06_nesne_tespiti_yolo/egit.py                  # GPU varsa: --device 0
+python dersler/06_nesne_tespiti_yolo/tahmin_et.py
+python projeler/gimbal_takip_simulasyonu/gimbal_takip_sim.py
+```
+
+Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptler indirir veya üretir.
+
+## Repo yapısı
+
+```
+├── dersler/
+│   ├── 01_goruntu_temelleri/        README.md · goruntu_temelleri.py · ciktilar/
+│   ├── 02_konvolusyon_ve_filtreler/
+│   ├── 03_klasik_goruntu_isleme/
+│   ├── 04_ilk_cnn/
+│   ├── 05_transfer_learning/
+│   └── 06_nesne_tespiti_yolo/       veri_uret.py · egit.py · tahmin_et.py
+├── projeler/
+│   └── gimbal_takip_simulasyonu/
+├── sunum/                           sunum bağlantısı, PDF anlatım, proje önerileri
+├── data/                            (git dışı) veri setleri
+└── requirements.txt
+```
+
+## dl4cv'de neredeyiz?
+
+| dl4cv dersi | Konu | Durum |
+|---|---|---|
+| 03 | CNN rehberi | ✅ [02](dersler/02_konvolusyon_ve_filtreler/) |
+| 04 | İlk CNN | ✅ [04](dersler/04_ilk_cnn/) |
+| 05 | Overfitting | Kısmen (veri artırma, dropout [04](dersler/04_ilk_cnn/)'te) |
+| 06 | Transfer learning | ✅ [05](dersler/05_transfer_learning/) |
+| 07 | Meme kanseri sınıflandırma | Kısmen (klasik patoloji segmentasyonu [03](dersler/03_klasik_goruntu_isleme/)'te) |
+| 08 | İleri mimariler (ResNet, EfficientNet…) | Sırada |
+| 10–11 | Nesne tespiti, YOLO | ✅ [06](dersler/06_nesne_tespiti_yolo/) |
+| 13 | DeepLabV3+ segmentasyon | Sırada (Öneri 4) |
+

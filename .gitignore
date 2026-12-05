@@ -1,0 +1,10 @@
+# veri setleri (scriptler otomatik indirir / üretir)
+data/
+# model ağırlıkları ve YOLO eğitim klasörleri
+*.pt
+*.onnx
+calismalar/
+# python
+__pycache__/
+.ipynb_checkpoints/
+.venv/
