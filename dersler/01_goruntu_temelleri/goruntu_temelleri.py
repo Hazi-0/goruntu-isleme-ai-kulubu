@@ -10,7 +10,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from skimage import data
 
-OUT = os.path.join(os.path.dirname(__file__), "..", "outputs")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ciktilar")
 os.makedirs(OUT, exist_ok=True)
 
 img = data.astronaut()  # RGB, uint8, HWC
@@ -23,7 +23,7 @@ ax[0].imshow(img); ax[0].set_title("Orijinal (RGB)")
 for i, (name, cmap) in enumerate([("R", "Reds"), ("G", "Greens"), ("B", "Blues")]):
     ax[i + 1].imshow(img[:, :, i], cmap=cmap); ax[i + 1].set_title(f"{name} kanalı")
 for a in ax: a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/01_kanallar.png", dpi=110); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/kanallar.png", dpi=110); plt.close()
 
 # 2) Renk uzayları
 gray_manual = (0.299 * img[..., 0] + 0.587 * img[..., 1] + 0.114 * img[..., 2]).astype(np.uint8)
@@ -37,7 +37,7 @@ ax[2].imshow(hsv[..., 1], cmap="gray"); ax[2].set_title("HSV - Doygunluk (S)")
 ax[3].imshow(ycc[..., 0], cmap="gray"); ax[3].set_title("YCbCr - Parlaklık (Y)")
 ax[4].imshow(bgr_hata); ax[4].set_title("HATA: RGB↔BGR karıştı")
 for a in ax: a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/01_renk_uzaylari.png", dpi=110); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/renk_uzaylari.png", dpi=110); plt.close()
 
 # 3) Yeniden boyutlandırma: nearest vs bilinear (küçült-büyüt)
 crop = img[60:160, 170:270]
@@ -48,7 +48,7 @@ cub = cv2.resize(small, (200, 200), interpolation=cv2.INTER_CUBIC)
 fig, ax = plt.subplots(1, 4, figsize=(16, 4.4))
 for a, im, t in zip(ax, [crop, near, bil, cub], ["Orijinal 100x100", "25px→200 Nearest", "25px→200 Bilinear", "25px→200 Bicubic"]):
     a.imshow(im); a.set_title(t); a.axis("off")
-plt.tight_layout(); plt.savefig(f"{OUT}/01_interpolasyon.png", dpi=110); plt.close()
+plt.tight_layout(); plt.savefig(f"{OUT}/interpolasyon.png", dpi=110); plt.close()
 
 # 4) HWC -> CHW, normalize, standardize (PyTorch'un beklediği biçim)
 x = img.astype(np.float32) / 255.0
