@@ -87,7 +87,3 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 | 10–11 | Nesne tespiti, YOLO | ✅ [06](dersler/06_nesne_tespiti_yolo/) |
 | 13 | DeepLabV3+ segmentasyon | Sırada (Öneri 4) |
 
-## Ortam notları
-- Dersler CPU'da çalışacak şekilde ayarlandı; GPU varsa otomatik kullanılmaz, YOLO için `--device 0` verin.
-- Bu repodaki sonuçlar internet erişimi kısıtlı bir bulut ortamında üretildi: hazır ImageNet/COCO ağırlıkları indirilemediği için transfer learning ön eğitimi ve YOLO eğitimi **sıfırdan** yapıldı. Kendi bilgisayarınızda `egit.py --hazir` ile COCO ağırlıklarından başlayabilirsiniz.
-- `opencv-python` 4.x'e sabit: 5.x sürümünde Haar Cascade (`CascadeClassifier`) kaldırıldı.
