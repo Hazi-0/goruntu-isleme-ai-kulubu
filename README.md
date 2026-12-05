@@ -5,6 +5,15 @@ Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım 
 <img src="projeler/gimbal_takip_simulasyonu/ciktilar/takip.gif" width="640" alt="Gimbal takip simülasyonu">
 </p>
 
+> [!TIP]
+> **Hızlı demo** (Windows, Anaconda Prompt; kurulum yapılmışsa):
+> ```bat
+> conda activate cv
+> cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu
+> python dersler\03_klasik_goruntu_isleme\klasik_cv.py
+> ```
+> Ya da repo klasöründeki **`demo.bat`** dosyasına çift tıklayın: numaralı menüden istediğiniz dersi seçin, bitince çıktı klasörü kendiliğinden açılır. İlk kurulum için: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)
+
 Bu repo, kulübün görüntü işleme ekibi için hazırlandı. Her ders tek bir Python scripti; çalıştırınca kendi klasöründeki `ciktilar/` altına görselleri ve sonuç tablolarını üretiyor. **Buradaki bütün görseller bu scriptlerle üretildi.**
 
 Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aiengineeringfromscratch.com/learn/computer-vision/image-fundamentals) ve [DavidLandup0/dl4cv](https://github.com/DavidLandup0/dl4cv) (dl4cv Keras kullanıyor; buradaki dersler aynı konuların PyTorch / OpenCV / Ultralytics karşılığı).
