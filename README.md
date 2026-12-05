@@ -18,7 +18,7 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 | 03 | [Klasik görüntü işleme](dersler/03_klasik_goruntu_isleme/) | Image Fundamentals, dl4cv 07 | Para sayma: eşikleme 21 → Hough **24/24** | 5 sn |
 | 04 | [İlk CNN](dersler/04_ilk_cnn/) | dl4cv 04 | Fashion-MNIST **%87,2**, 94K parametre, Grad-CAM | 2-3 dk |
 | 05 | [Transfer learning](dersler/05_transfer_learning/) | dl4cv 06 | 100 görüntüyle ince ayar **%90,6** (sıfırdan %76,7) | 15-20 dk |
-| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | YOLO_SONUC | ~35 dk |
+| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | Sıfırdan eğitilen YOLOv8n: mAP@0.5 **0,964**, CPU'da 18 ms/kare | ~35 dk |
 
 | 01 · Renk uzayları | 02 · Filtreler | 03 · Para sayma |
 |---|---|---|
