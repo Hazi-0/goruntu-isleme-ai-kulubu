@@ -25,11 +25,3 @@ python dersler/02_konvolusyon_ve_filtreler/konvolusyon_filtreler.py
 **Gürültü giderme.** Görüntünün %8'ine tuz-biber gürültüsü ekledik. Gaussian gürültüyü yayıyor, **median** ortanca değeri seçtiği için noktaları neredeyse tamamen siliyor.
 
 ![Gürültü giderme](ciktilar/gurultu_giderme.png)
-
-## Akılda kalsın
-- Klasik görüntü işlemede çekirdeği **biz seçeriz**; CNN'de çekirdekleri **veri öğretir** (bkz. [04 · İlk CNN](../04_ilk_cnn/)).
-- Gürültünün türüne göre filtre seç: Gauss gürültüsü → Gaussian, tuz-biber → median.
-
-## Kendin dene
-1. Kendi 3×3 çekirdeğini tasarla (ör. çapraz kenar bulucu) ve `kernels` sözlüğüne ekle.
-2. Canny eşiklerini (80, 180) değiştirip kenar sayısının nasıl değiştiğini gözle.

@@ -60,8 +60,3 @@ CPU'da görüntü başına medyan çıkarım süresi: **18 ms (~55 FPS)**.
 
 ## Gimbal projesine bağlantı
 [Gimbal takip simülasyonundaki](../../projeler/gimbal_takip_simulasyonu/) `detect()` fonksiyonu şu an renk tabanlı. Bu modelin çıktısındaki kutunun merkezi `(x, y)`, güveni de `güven` alanı olarak aynı CRC'li pakete konabilir. ESP32-CAM için YOLO yerine daha hafif **FOMO** kullanılacak; YOLO ise dizüstü veya Jetson tarafında referans model olur.
-
-## Kendin dene
-1. `veri_uret.py`'ye dördüncü bir sınıf ekle (ör. `kus`) ve yeniden eğit.
-2. `--imgsz 160` ile eğit: hız ne kadar artıyor, mAP ne kadar düşüyor? (ESP32 için önemli soru)
-3. İnternet erişimin varsa `--hazir` ile COCO ağırlıklarından başla ve epoch başına mAP'i karşılaştır.
