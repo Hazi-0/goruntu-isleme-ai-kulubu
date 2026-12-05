@@ -127,9 +127,21 @@ Aynı veri, aynı model mimarisi (YOLOv8n), aynı ayarlar (320×320, 40 epoch, b
 
 **Neden ikisini birden yapıyoruz?** Ders 05'te transfer learning'in faydasını küçük bir modelle gördük. Burada aynı soruyu gerçek bir tespit modeliyle soruyoruz: **Hazır bilgiyle başlamak, aynı sürede ne kadar daha iyi bir model veriyor?** Gerçek projelerde YOLO neredeyse hep B yoluyla kullanılır; A ise modelin temelden nasıl öğrendiğini görmek için.
 
-İlk eğitim (A), hazır ağırlık dosyasının indirilemediği bir ortamda yapıldı; bu yüzden ders önce sıfırdan eğitimle hazırlandı. B ise hazır ağırlıkları indirebilen bir bilgisayarda çalıştırıldı.
+### Sonuç: aynı epoch'ta karşılaştırma
 
-Karşılaştırma ([`karsilastir.py`](karsilastir.py)) iki eğitimin her epoch'taki doğrulama sonuçlarını yan yana koyuyor: [`b_transfer_coco/ciktilar/karsilastirma.md`](b_transfer_coco/ciktilar/karsilastirma.md).
+![Karşılaştırma](b_transfer_coco/ciktilar/karsilastirma.png)
+
+| | A · Sıfırdan, 3. epoch | **B · COCO'dan transfer, 3. epoch** | A · Sıfırdan, 40. epoch |
+|---|---|---|---|
+| mAP@0.5 | 0,303 | **0,960** | 0,964 |
+| mAP@0.5:0.95 | 0,133 | **0,825** | 0,851 |
+| mAP@0.5 ≥ 0,90 olduğu ilk epoch | 12 | **1** | |
+
+COCO'dan başlayan model **3 epoch'ta**, sıfırdan modelin **40 epoch'ta** ulaştığı seviyeye neredeyse geldi. Ayrıntılar ve aynı resimlerdeki tahmin görselleri: [Bölüm B](b_transfer_coco/).
+
+> **Neden B sadece 3 epoch?** A bulut sunucusunda eğitildi (epoch başına ~1 dk). B'nin hazır ağırlıkları indirmesi gerektiği için kendi dizüstü bilgisayarımda çalıştırıldı. Orada GPU yok ve işlemci daha yavaş; epoch başına 6-8 dakika sürdü, yani 40 epoch 4-5 saat sürecekti. Bu yüzden B'yi 3. epoch'ta durdurup A ile **aynı epoch'ta** karşılaştırdık. Model aynı olduğu için aradaki süre farkı tamamen bilgisayardan kaynaklanıyor. GPU'lu bir bilgisayarda tam sürüm: `python dersler/06_nesne_tespiti_yolo/egit.py --mod coco --device 0`
+
+Karşılaştırma tablosunu üreten script: [`karsilastir.py`](karsilastir.py) → [`b_transfer_coco/ciktilar/karsilastirma.md`](b_transfer_coco/ciktilar/karsilastirma.md).
 
 ## 7. Çalıştırma
 

@@ -50,16 +50,21 @@ def ilk_epoch(d, esik):
     return "ulaşamadı"
 
 
+n = len(b["epoch"])                                   # B'nin ulaştığı epoch sayısı
+ep_liste = sorted(set(range(1, min(n, 10) + 1)) | {e for e in (20, 30, 40) if e <= n})
 satirlar = ["| Epoch | A · Sıfırdan mAP@0.5 | B · COCO'dan transfer mAP@0.5 |", "|---|---|---|"]
-for e in (1, 3, 5, 10, 20, 30, 40):
-    if e <= len(a["epoch"]) and e <= len(b["epoch"]):
+for e in ep_liste:
+    if e <= len(a["epoch"]):
         satirlar.append(f"| {e} | {a['metrics/mAP50(B)'][e - 1]:.3f} | {b['metrics/mAP50(B)'][e - 1]:.3f} |")
+son_a = len(a["epoch"])
+satirlar += ["", f"| | A · Sıfırdan, {n}. epoch | B · COCO'dan transfer, {n}. epoch | A · Sıfırdan, {son_a}. epoch (tam eğitim) |",
+             "|---|---|---|---|"]
+for ad, k in [("mAP@0.5", "metrics/mAP50(B)"), ("mAP@0.5:0.95", "metrics/mAP50-95(B)"),
+              ("Precision", "metrics/precision(B)"), ("Recall", "metrics/recall(B)")]:
+    satirlar.append(f"| {ad} | {a[k][n - 1]:.3f} | {b[k][n - 1]:.3f} | {a[k][-1]:.3f} |")
 satirlar += ["", "| | A · Sıfırdan | B · COCO'dan transfer |", "|---|---|---|",
              f"| mAP@0.5 ≥ 0,90 olduğu ilk epoch | {ilk_epoch(a, .9)} | {ilk_epoch(b, .9)} |",
              f"| mAP@0.5 ≥ 0,95 olduğu ilk epoch | {ilk_epoch(a, .95)} | {ilk_epoch(b, .95)} |"]
-for ad, k in [("Son mAP@0.5", "metrics/mAP50(B)"), ("Son mAP@0.5:0.95", "metrics/mAP50-95(B)"),
-              ("Son precision", "metrics/precision(B)"), ("Son recall", "metrics/recall(B)")]:
-    satirlar.append(f"| {ad} | {a[k][-1]:.3f} | {b[k][-1]:.3f} |")
 with open(os.path.join(OUT, "karsilastirma.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(satirlar) + "\n")
 print("\n".join(satirlar))
