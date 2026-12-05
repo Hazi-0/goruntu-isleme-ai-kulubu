@@ -1,6 +1,8 @@
 # 06 · Bölüm A: YOLOv8n'i sıfırdan eğitmek
 
 > [← Dersin ana sayfası](../README.md) · Diğer bölüm: [B · COCO'dan transfer learning](../b_transfer_coco/)
+>
+> Bu bölüm bulut sunucusunda, işlemcide (GPU yok) eğitildi: epoch başına ~68 sn, 40 epoch toplam ~45 dk.
 
 Bu bölümde model **hiçbir şey bilmeden**, rastgele ağırlıklarla (`yolov8n.yaml`) başladı ve her şeyi bizim 1.200 sentetik resmimizden öğrendi.
 
@@ -62,3 +64,11 @@ Ne anlama geliyor?
 - **Recall 0,92:** Nesnelerin ~%8'ini kaçırıyor. En zayıf sınıf `arac` (0,877): küçük ve üst üste binen araçları kaçırıyor.
 - İkinci satırın ilk görselinde astronot yamasını 0,46 güvenle "hedef" sanması tipik bir **yanlış alarm**. Halka şeklindeki her şey nişan tahtasına benziyor. Güven eşiğini yükseltmek bunu eler, ama bu sefer bazı gerçek nesneler de kaçar.
 
+
+## 3 epoch'ta durdurulsaydı?
+
+Bölüm B ile aynı epoch'ta karşılaştırabilmek için aynı eğitimi yeniden başlatıp 3. epoch'ta durdurduk. Aynı doğrulama resimlerinde, 3 epoch'luk sıfırdan model sadece birkaç nişan tahtasını bulabiliyor ve diğer nesneleri de "hedef" sanıyor (mAP@0.5 ≈ 0,3):
+
+![3 epoch](ciktilar/tahminler_3_epoch.png)
+
+Aynı 3 epoch'ta COCO'dan başlayan modelin sonucu için: [Bölüm B](../b_transfer_coco/).

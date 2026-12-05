@@ -31,7 +31,7 @@ Kontrol: `python -c "import cv2, torch, ultralytics; print(cv2.__version__)"` �
 
 ## 3. Dersleri sırayla çalıştır
 
-> **Kısa yol:** repo klasöründeki `demo.bat` dosyasına çift tıkla. Ortamı kendisi etkinleştirir, numaralı menüden dersi seçersin, bitince çıktı klasörünü açar.
+> **Kısa yol:** Komut yazmak istemiyorsan [`demo.bat` ile tek tıkla çalıştır](#demobat-ile-tek-tıkla-çalıştırma) bölümüne bak.
 
 Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Klasörü açmak için: `start dersler\01_goruntu_temelleri\ciktilar`
 
@@ -46,6 +46,40 @@ Her komut, o dersin klasöründeki `ciktilar\` klasörüne görselleri yazar. Kl
 
 - Ders 04 ilk çalıştırmada Fashion-MNIST'i (~30 MB) internetten indirir.
 - **Ders 05, Ders 04'ün kaydettiği modeli kullanır**: önce 04'ü çalıştır.
+
+## demo.bat ile tek tıkla çalıştırma
+
+**`demo.bat` nedir?** Repo klasöründe duran küçük bir Windows dosyası. İçinde, normalde Anaconda Prompt'a elle yazdığın komutlar (`conda activate cv`, `cd ...`, `python ...`) hazır olarak yazılı. Çift tıklayınca bu komutları senin yerine çalıştırıyor. Sunumda demoları hızlıca açmak için ideal.
+
+> **Önce bir kez kurulum gerekli:** `cv` ortamı oluşturulmuş ve `pip install -r requirements.txt` yapılmış olmalı (yukarıdaki 1. ve 2. adım). Kurulum yoksa `demo.bat` bunu fark edip ne yapman gerektiğini ekrana yazar.
+
+**Adım adım:**
+1. **Dosya Gezgini**'ni aç ve `Belgeler\goruntu_-sleme_ai_kulubu` klasörüne git.
+2. Klasördeki **`demo.bat`** dosyasına **çift tıkla**. (Dosya uzantıları gizliyse adı sadece `demo` görünür; türü "Windows Toplu İş Dosyası" yazar.)
+3. Siyah bir komut penceresi açılır. Dosya önce Anaconda'yı bulup `cv` ortamını **kendisi etkinleştirir**, sonra şu menüyü gösterir:
+
+   ```
+   ==============================================
+      GÖRÜNTÜ İŞLEME - AR-GE AI KULÜBÜ DEMOLARI
+   ==============================================
+
+     1. Görüntü temelleri            (3 sn)
+     2. Konvolüsyon ve filtreler     (5 sn)
+     3. Klasik görüntü işleme        (5 sn)
+     ...
+     K1. Yüz tespiti (Haar Cascade)
+     K2. Renk analizi (kırmızı / yeşil / mavi)
+     0. Çıkış
+
+   Seçiminiz:
+   ```
+4. Çalıştırmak istediğin demonun **numarasını yaz** (ör. `3` ya da `K2`) ve **Enter**'a bas. Script çalışırken ekranda ne yaptığını yazar.
+5. Bitince o dersin **`ciktilar` klasörü kendiliğinden açılır**; görselleri oradan gösterebilirsin. (K1 ve K2 kamera penceresi açar; `q` ile kapatınca menüye dönersin.)
+6. Komut penceresinde **Enter**'a basınca menüye dönersin. Çıkmak için **`0`** yaz ve Enter'a bas (ya da pencereyi kapat).
+
+**Sık sorunlar:**
+- *Pencere açılıp hemen kapanıyor:* Anaconda Prompt'u açıp `cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu` ve `demo.bat` yaz; hata mesajını görürsün.
+- *"cv ortamı bulunamadı" yazıyor:* Kurulum adımları (1-2) yapılmamış ya da Anaconda farklı bir klasöre kurulmuş. Anaconda Prompt'tan `conda activate cv` sonra `demo.bat` yazarak da başlatabilirsin.
 
 ## 4. YOLO (Ders 06): iki bölüm
 

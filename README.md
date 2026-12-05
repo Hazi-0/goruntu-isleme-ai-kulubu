@@ -12,7 +12,14 @@ Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım 
 > cd %USERPROFILE%\Documents\goruntu_-sleme_ai_kulubu
 > python dersler\03_klasik_goruntu_isleme\klasik_cv.py
 > ```
-> Ya da repo klasöründeki **`demo.bat`** dosyasına çift tıklayın: numaralı menüden istediğiniz dersi seçin, bitince çıktı klasörü kendiliğinden açılır. İlk kurulum için: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md)
+>
+> **Komut yazmadan: `demo.bat`**
+> 1. Dosya Gezgini'nde repo klasörünü (`Belgeler\goruntu_-sleme_ai_kulubu`) aç.
+> 2. **`demo.bat`** dosyasına çift tıkla. Siyah bir pencere açılır; `cv` ortamını kendisi etkinleştirir ve numaralı bir menü gösterir.
+> 3. Demonun numarasını yaz (ör. `3` ya da `K2`) ve Enter'a bas.
+> 4. Bitince çıktı klasörü kendiliğinden açılır. Enter ile menüye dönersin, `0` ile çıkarsın.
+>
+> Bunun için bir kez kurulum (`cv` ortamı + `pip install -r requirements.txt`) yapılmış olmalı. Ayrıntılar: [NASIL_CALISTIRILIR.md](NASIL_CALISTIRILIR.md#demobat-ile-tek-tıkla-çalıştırma)
 
 Bu repo, kulübün görüntü işleme ekibi için hazırlandı. Her ders tek bir Python scripti; çalıştırınca kendi klasöründeki `ciktilar/` altına görselleri ve sonuç tablolarını üretiyor. **Buradaki bütün görseller bu scriptlerle üretildi.**
 
@@ -27,7 +34,7 @@ Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aienginee
 | 03 | [Klasik görüntü işleme](dersler/03_klasik_goruntu_isleme/) | Image Fundamentals, dl4cv 07 | Para sayma: eşikleme 21 → Hough **24/24** | 5 sn |
 | 04 | [İlk CNN](dersler/04_ilk_cnn/) | dl4cv 04 | Fashion-MNIST **%87,2**, 94K parametre, Grad-CAM | 2-3 dk |
 | 05 | [Transfer learning](dersler/05_transfer_learning/) | dl4cv 06 | 100 görüntüyle ince ayar **%90,6** (sıfırdan %76,7) | 15-20 dk |
-| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | A: sıfırdan YOLOv8n, mAP@0.5 **0,964**, CPU'da 18 ms/kare · B: COCO'dan transfer learning | 2 × ~45 dk |
+| 06 | [Nesne tespiti · YOLOv8](dersler/06_nesne_tespiti_yolo/) | dl4cv 10-11 | A: sıfırdan, 40 epoch → mAP@0.5 **0,964** · B: COCO'dan transfer, **3 epoch → 0,960** | ~45 dk (A) |
 
 | 01 · Renk uzayları | 02 · Filtreler | 03 · Para sayma |
 |---|---|---|
