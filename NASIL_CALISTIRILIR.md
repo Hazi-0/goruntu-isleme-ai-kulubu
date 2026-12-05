@@ -59,7 +59,7 @@ python dersler\06_nesne_tespiti_yolo\tahmin_et.py
 | `egit.py` | YOLOv8n'i eğitir. Ekranda her epoch için `mAP50` sütununu izle | İşlemcide epoch başına ~1 dk |
 | `tahmin_et.py` | Eğitilen modelle tespit görselleri, tablo ve GIF üretir | 30 sn |
 
-- Hızlı deneme için `--epochs 10` yeterli (mAP@0.5 ~0,7-0,8). Repodaki sonuç (0,964) `--epochs 40` ile alındı (~40 dk).
+- Hızlı deneme için `--epochs 10` yeterli (bizim denememizde 10. epoch'ta mAP@0.5 ~0,8-0,9). Repodaki sonuç (0,964) `--epochs 40` ile alındı (~40 dk).
 - Ekran kartın (NVIDIA) varsa `--device 0` ekle, dakikalar içinde biter.
 - İnternet varken `--hazir` eklersen YOLO, COCO veri setinde eğitilmiş ağırlıklardan başlar ve çok daha hızlı öğrenir.
 - Çıktılar: `dersler\06_nesne_tespiti_yolo\ciktilar\` (`tahminler.png`, `video_tespit.gif`, `sinif_basari.md`, `hiz.md`). Eğitimin tüm grafikleri: `dersler\06_nesne_tespiti_yolo\calismalar\sentetik\`.
