@@ -15,6 +15,23 @@ python dersler/04_ilk_cnn/ilk_cnn.py
 `28×28 giriş → Conv32+BN+ReLU+Pool → Conv64+BN+ReLU+Pool → Conv128+BN+ReLU → Global ortalama → Dropout → 10 sınıf`
 Veri artırma (yatay çevirme, küçük kaydırma/döndürme), AdamW, OneCycle öğrenme oranı.
 
+### Model satırındaki terimler
+
+| Terim | Anlamı |
+|---|---|
+| **Conv32** | 32 tane öğrenilebilir 3×3 filtre içeren konvolüsyon katmanı. |
+| **BN (Batch Normalization)** | Katmanın çıktısını ölçekleyip eğitimi daha kararlı ve hızlı yapar. |
+| **ReLU** | Negatif değerleri sıfırlar; modelin karmaşık şekilleri öğrenebilmesini sağlar. |
+| **Pool (max pooling)** | Her 2×2 bölgeden en büyük değeri alıp resmi yarıya küçültür (28 → 14 → 7). |
+| **Global ortalama** | Her öznitelik haritasının ortalamasını alıp tek sayıya indirir. |
+| **Dropout** | Eğitimde her adımda nöronların bir kısmını (%30) rastgele kapatır; ezberlemeyi azaltır. |
+| **Veri artırma** | Eğitim resimlerini her turda biraz çevirip kaydırarak modele "farklı" göstermek. |
+| **AdamW** | Ağırlıkları nasıl güncelleyeceğimizi belirleyen optimizasyon yöntemi. |
+| **OneCycle** | Öğrenme hızını önce artırıp sonra yavaşça azaltan plan. |
+| **Epoch** | Bütün eğitim resimlerinin modele bir kez gösterilmesi. |
+
+Bunların hepsi [Soru-Cevap](SORU_CEVAP.md) sayfasında örneklerle anlatılıyor.
+
 ## Sonuçlar
 
 | Ölçüm | Sonuç |
@@ -44,3 +61,7 @@ Veri artırma (yatay çevirme, küçük kaydırma/döndürme), AdamW, OneCycle �
 - Test doğruluğunun eğitimden yüksek olması normal: eğitimde dropout ve veri artırma modeli bilerek zorlaştırır.
 - "Model kurmak çoğunlukla neden yanıldığını anlamaktır." Gömlek hatası model değil **veri çözünürlüğü** problemi.
 - Eğitilen ağırlıklar `ciktilar/kucuk_cnn.pt` olarak kaydedilir ve [05 · Transfer Learning](../05_transfer_learning/) dersinde kullanılır.
+
+---
+
+**Sıradaki ders:** [05 · Transfer Learning](../05_transfer_learning/) · [Ana sayfa](../../README.md)

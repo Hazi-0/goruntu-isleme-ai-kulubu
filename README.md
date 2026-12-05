@@ -23,6 +23,8 @@ Pikselden YOLO'ya: çalıştırılabilir dersler, gerçek çıktılar ve takım 
 
 Bu repo, kulübün görüntü işleme ekibi için hazırlandı. Her ders tek bir Python scripti; çalıştırınca kendi klasöründeki `ciktilar/` altına görselleri ve sonuç tablolarını üretiyor. **Buradaki bütün görseller bu scriptlerle üretildi.**
 
+**Nereden başlamalı?** Dersleri 01'den 06'ya sırayla oku. Her dersin klasöründe bir **README** (ne yaptık, sonuçlar) ve bir **Soru-Cevap** sayfası (akla takılabilecek sorular, sade örneklerle) var. Hiç yapay zekâ bilmiyorsan bile 01'den başlarsan takip edebilirsin.
+
 Kaynaklar: [AI Engineering from Scratch · Image Fundamentals](https://aiengineeringfromscratch.com/learn/computer-vision/image-fundamentals) ve [DavidLandup0/dl4cv](https://github.com/DavidLandup0/dl4cv) (dl4cv Keras kullanıyor; buradaki dersler aynı konuların PyTorch / OpenCV / Ultralytics karşılığı).
 
 ## Dersler
@@ -89,7 +91,7 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 
 ```
 ├── dersler/
-│   ├── 01_goruntu_temelleri/        README.md · goruntu_temelleri.py · ciktilar/
+│   ├── 01_goruntu_temelleri/        README.md · SORU_CEVAP.md · goruntu_temelleri.py · ciktilar/
 │   ├── 02_konvolusyon_ve_filtreler/
 │   ├── 03_klasik_goruntu_isleme/
 │   ├── 04_ilk_cnn/
@@ -101,6 +103,8 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 ├── projeler/
 │   └── gimbal_takip_simulasyonu/
 ├── data/                            (git dışı) veri setleri
+├── NASIL_CALISTIRILIR.md            Windows + Anaconda adım adım rehber
+├── demo.bat                         çift tıkla, menüden demo seç
 └── requirements.txt
 ```
 
@@ -115,5 +119,5 @@ Veri setleri (`data/`) ve model ağırlıkları (`*.pt`) git'e eklenmez; scriptl
 | 07 | Meme kanseri sınıflandırma | Kısmen (klasik patoloji segmentasyonu [03](dersler/03_klasik_goruntu_isleme/)'te) |
 | 08 | İleri mimariler (ResNet, EfficientNet…) | Sırada |
 | 10–11 | Nesne tespiti, YOLO | ✅ [06](dersler/06_nesne_tespiti_yolo/) |
-| 13 | DeepLabV3+ segmentasyon | Sırada (Öneri 4) |
+| 13 | DeepLabV3+ segmentasyon | Sırada |
 

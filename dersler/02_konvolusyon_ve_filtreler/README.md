@@ -28,6 +28,22 @@ python dersler/02_konvolusyon_ve_filtreler/konvolusyon_filtreler.py
 
 ![Gürültü giderme](ciktilar/gurultu_giderme.png)
 
+## Terimler
+
+| Terim | Anlamı |
+|---|---|
+| **Çekirdek (kernel / filtre)** | Görüntü üzerinde kayan küçük sayı tablosu (ör. 3×3). İçindeki sayılar filtrenin ne yapacağını belirler. |
+| **Konvolüsyon** | Çekirdeği her piksele koyup, altındaki değerlerle çarpıp toplamak. |
+| **Kenar** | Parlaklığın aniden değiştiği yer: bir nesnenin sınırı. |
+| **Gradyan** | Parlaklığın ne kadar hızlı ve hangi yönde değiştiği. Kenar bulucular bunu ölçer. |
+| **Canny** | Gradyanı bulup kenarları tek piksele incelten ve zayıf/güçlü kenarları iki eşikle (histerezis) ayıklayan klasik kenar bulucu. |
+| **Tuz-biber gürültüsü** | Görüntüde rastgele beyaz ve siyah noktalar. |
+| **Median filtre** | Komşu piksellerin ortancasını alır; aşırı uçtaki noktaları (gürültüyü) yok sayar. |
+
 ## Akılda kalsın
 - Klasik görüntü işlemede çekirdeği **biz seçeriz**; CNN'de çekirdekleri **veri öğretir** (bkz. [04 · İlk CNN](../04_ilk_cnn/)).
 - Gürültünün türüne göre filtre seç: Gauss gürültüsü → Gaussian, tuz-biber → median.
+
+---
+
+**Sıradaki ders:** [03 · Klasik Görüntü İşleme](../03_klasik_goruntu_isleme/) · [Ana sayfa](../../README.md)
