@@ -110,7 +110,16 @@ python dersler\06_nesne_tespiti_yolo\karsilastir.py
 - Çıktılar: A için `dersler\06_nesne_tespiti_yolo\a_sifirdan\ciktilar\`, B için `dersler\06_nesne_tespiti_yolo\b_transfer_coco\ciktilar\`. Eğitimin tüm grafikleri: `dersler\06_nesne_tespiti_yolo\calismalar\`.
 - `demo.bat` menüsünde 7-8 Bölüm A'yı, 9 Bölüm B'yi çalıştırır.
 
-## 5. Sık karşılaşılan sorunlar
+## 5. Kendi kameranda dene (canlı)
+
+```bat
+python kendi_kameranda_dene\1_yuz_tespiti_haar\yuz_tespiti.py
+python kendi_kameranda_dene\2_renk_analizi\renk_analizi.py
+```
+
+Kamera penceresi açılır; kapatmak için pencere seçiliyken **q** tuşuna bas. Dosya üretmezler. `demo.bat` menüsünde **K1** ve **K2**.
+
+## 6. Sık karşılaşılan sorunlar
 
 | Hata | Çözüm |
 |---|---|
@@ -120,3 +129,5 @@ python dersler\06_nesne_tespiti_yolo\karsilastir.py
 | `best.pt` bulunamadı | `tahmin_et.py`'den önce `egit.py`'nin bitmesini bekle |
 | Türkçe karakterler bozuk görünüyor | Anaconda Prompt'ta önce `chcp 65001` yaz |
 | Çok yavaş | Ders 05'te `adim=400` değerini, YOLO'da `--epochs`'u düşür |
+| `Kamera 0 açılamadı` | Zoom / Teams gibi kamerayı kullanan uygulamaları kapat; *Ayarlar → Gizlilik → Kamera*'dan masaüstü uygulamalarına izin ver; başka kamera için `--kamera 1` |
+| `The function is not implemented ... cvShowImage` | OpenCV'nin pencere açamayan sürümü (headless) kurulmuş: `pip uninstall -y opencv-python-headless` sonra `pip install --force-reinstall "opencv-python<5"` |
